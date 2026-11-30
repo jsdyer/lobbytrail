@@ -277,3 +277,7 @@ def main():
 
 if __name__ == "__main__":
     main()
+    import sys
+    if "--refresh-seed" not in sys.argv:
+        from toronto import publish
+        publish()

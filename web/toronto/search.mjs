@@ -61,7 +61,7 @@ async function start() {
       (!term || [r[0],...r[3].map(i=>labels[i])].some(s=>s.toLowerCase().includes(term))));
     const found=scope.filter(r=>!year||r[6][year]);
     const counts=found.reduce((n,r)=>n+(year ? r[6][year] : Object.values(r[6]).reduce((sum,k)=>sum+k,0)),0);
-    $('summary').textContent=format(found.length)+' registrations · '+format(counts)+' dated communication entries';
+    $('summary').textContent=format(found.length)+(found.length===1?' registration · ':' registrations · ')+format(counts)+(counts===1?' dated communication entry':' dated communication entries');
     const end=Number(year||Number(sourceDate.slice(0,4))-1), first=end-1;
     const firms=y=>new Set(scope.filter(r=>r[6][y]).flatMap(r=>r[3].map(k=>labels[k].toLowerCase())));
     const a=firms(first), b=firms(end), common=[...b].filter(s=>a.has(s)).length;

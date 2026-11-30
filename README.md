@@ -1,7 +1,7 @@
 # Lobby Trail
 
 <!-- coolcode:guide -->
-Select an organization, narrow its communication reports by year, institution or subject, and export the matching reports. Each report counts once even when several subjects are named; consultant registrations are outside this index.
+Choose the federal or Toronto registry. In Toronto, search registered firms, compare firm activity in adjacent years and open a subject’s communication timeline. In the federal registry, select an organization, narrow its communication reports by year, institution or subject, and export the matching reports. Each report counts once even when several subjects are named; consultant registrations are outside this index.
 <!-- /coolcode:guide -->
 
 [Open Lobby Trail](https://coolcode.ca/lobbytrail/) to explore Canadian federal lobbying communication reports from corporation and organization in-house registrations. Search registry names and aliases, select an organization, and filter its reports by year, federally named institution or recorded subject. Inspect the evidence in the federal registry and export selected reports as CSV.
@@ -77,3 +77,10 @@ This is an interim mitigation, not a scheduling guarantee: GitHub does not docum
 Source requests are bounded by time and size. If the primary HTTPS client has a transport error or a 403/429/server response, the collector tries the same public URL with curl (installed on GitHub runners; optional locally). TLS verification remains enabled. A successful download and the existing data validation must both pass before a successful check is recorded. If both fail, the previous publication keeps its original dates.
 
 On 2026-11-24, the public source returned HTTP 403 to both download clients on GitHub Linux and macOS runners. The same official source was successfully downloaded and validated from a separate network. The refreshed snapshot was recovered from that verified download; automatic acquisition from GitHub remains blocked until source access is restored. A successful offline Pages build does not establish that the online collector recovered.
+
+
+## Toronto municipal registry
+
+The [City of Toronto Lobbyist Registry export](https://open.toronto.ca/dataset/lobbyist-registry/) includes active and closed subject-matter registrations. This separate view identifies registered firms, subjects, communication dates, methods and public office roles. It excludes registrant and office-holder names, contact details, particulars and beneficiary lists. Dated XML rows are counted individually, including multiple offices or participants in one interaction. Blank dates do not enter the timeline. A firm appearing in one of two years can have earlier activity or a spelling change. Toronto and federal reporting units differ.
+
+Run `python3 scripts/toronto.py` to fetch the daily municipal export, or pass `--input /path/to/lobbyactivity.zip`. After the federal build, run `python3 scripts/toronto.py --publish` to add city search, dated static results and the child sitemap to `dist/`. The Toronto workflow refreshes daily and triggers Pages after a successful capture. The collector requires no key and rejects stale or incomplete exports. The saved results include the data even without JavaScript. Contains information licensed under the [Open Government Licence – Toronto](https://open.toronto.ca/open-data-license/).

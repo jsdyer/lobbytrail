@@ -23,7 +23,7 @@ jobs:
       actions: write
     env:
       GH_TOKEN: ${{ github.token }}
-      GUARDED_PATHS: '[".github/workflows/refresh.yml",".github/workflows/schedule-guard.yml"]'
+      GUARDED_PATHS: '[".github/workflows/refresh.yml",".github/workflows/toronto.yml",".github/workflows/schedule-guard.yml"]'
     steps:
       - name: Renew explicitly managed schedules
         shell: bash

@@ -1,0 +1,46 @@
+name: Refresh Toronto lobbying data
+
+on:
+  schedule:
+    - cron: '47 13 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/toronto.py
+      - scripts/public_download.py
+      - .github/workflows/toronto.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lobbying-source-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Retrieve and validate the official export
+        run: python3 scripts/toronto.py
+      - name: Commit the verified data
+        run: |
+          git add -A data/toronto
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Refresh Toronto lobbying activity'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi

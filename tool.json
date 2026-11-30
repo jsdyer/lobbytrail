@@ -1,14 +1,16 @@
 {
   "id": "lobbytrail",
   "title": "Lobby Trail",
-  "description": "Explore reported federal lobbying communications by organization, subject and institution.",
+  "description": "Search Canada’s federal in-house lobbying reports and Toronto’s municipal registrations and communications.",
   "category": "disclosures",
   "tags": [
     "lobbying",
     "communication",
     "canada",
     "federal",
-    "influence"
+    "influence",
+    "toronto",
+    "municipal"
   ],
   "icon": "messages-square",
   "url": "/lobbytrail/",
@@ -17,7 +19,11 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Federal lobbying reports identify the organizations reporting in-house communications with public office holders.",
-    "cadence": "Weekly"
+    "detail": "Federal in-house communication reports and separate City of Toronto subject registrations, registered firms and dated communication entries.",
+    "cadence": "Federal weekly; Toronto daily"
+  },
+  "result_directory": {
+    "path": "results/",
+    "title": "Toronto lobbying results by registered subject"
   }
 }

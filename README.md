@@ -76,7 +76,7 @@ This is an interim mitigation, not a scheduling guarantee: GitHub does not docum
 
 Source requests are bounded by time and size. If the primary HTTPS client has a transport error or a 403/429/server response, the collector tries the same public URL with curl (installed on GitHub runners; optional locally). TLS verification remains enabled. A successful download and the existing data validation must both pass before a successful check is recorded. If both fail, the previous publication keeps its original dates.
 
-On 2026-11-24, the public source returned HTTP 403 to both download clients on GitHub Linux and macOS runners. The same official source was successfully downloaded and validated from a separate network. The refreshed snapshot was recovered from that verified download; automatic acquisition from GitHub remains blocked until source access is restored. A successful offline Pages build does not establish that the online collector recovered.
+On November 30, 2026, both download clients received HTTP 403 from the federal source on the GitHub runner. The same official November 30 archive downloaded successfully from a separate network. It supplied 270,745 in-house reports for 2,343 organizations. The federal status file retains the retrieval timestamp of that verified capture. The daily Toronto collector uses a separate source and workflow.
 
 
 ## Toronto municipal registry

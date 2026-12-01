@@ -13,7 +13,8 @@
   <section class="panel" aria-labelledby="org-heading">
     <h2 id="org-heading">Federal organization search</h2>
     <label>Find by name or registry ID<input type="search" id="query" placeholder="e.g. Bell Canada" maxlength="120"></label>
-    <div class="samples" aria-label="Example searches"><button type="button" data-query="Bell Canada">Bell</button><button type="button" data-query="Rogers">Rogers</button><button type="button" data-query="Canadian Bankers Association">Canadian Bankers Association</button></div>
+    <div class="samples" aria-label="Example searches"><button type="button" disabled data-query="Bell Canada">Bell</button><button type="button" disabled data-query="Rogers">Rogers</button><button type="button" disabled data-query="Canadian Bankers Association">Canadian Bankers Association</button></div>
+    <noscript><p>Enable JavaScript to filter organizations, or open the linked filings directly.</p></noscript>
     <div class="list"><label>Reported institution<select id="institution"><option value="">Any institution</option></select></label><label>Reported subject<select id="subject"><option value="">Any subject</option></select></label></div>
     <p id="list-status" class="status" role="status"></p><div id="organizations" class="list" aria-label="Matching organizations"></div><button id="more-orgs" type="button" hidden>More organizations</button>
   </section>

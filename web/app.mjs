@@ -188,9 +188,12 @@ async function init() {
   $('query').addEventListener('input', () => { organizationsShown = 14; drawList(); });
   for (const field of ['institution', 'subject']) $(field).addEventListener('change', () => { organizationsShown = 14; page = 1; drawList(); drawReports(); });
   $('more-orgs').addEventListener('click', () => { organizationsShown += 14; drawList(); });
-  for (const button of document.querySelectorAll('[data-query]')) button.addEventListener('click', () => {
-    $('query').value = button.dataset.query; organizationsShown = 14; drawList();
-  });
+  for (const button of document.querySelectorAll('[data-query]')) {
+    button.addEventListener('click', () => {
+      $('query').value = button.dataset.query; organizationsShown = 14; drawList();
+    });
+    button.disabled = false;
+  }
   $('year').addEventListener('change', () => { page = 1; drawReports(); });
   $('previous').addEventListener('click', () => { page--; drawReports(); });
   $('next').addEventListener('click', () => { page++; drawReports(); });

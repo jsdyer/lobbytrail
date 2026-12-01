@@ -6,8 +6,8 @@ header{background:#17231c;color:#f2f2df}
 .mast{display:flex;justify-content:space-between;align-items:center;gap:.75rem;padding-block:1.1rem;border-bottom:1px solid #435346;font:600 .79rem/1.4 var(--mono)}
 .mast a{color:#e2efdc;text-decoration:none}
 .tag{display:inline-grid;place-items:center;padding:.12rem .38rem;margin-right:.35rem;background:var(--signal);color:#203222;font-weight:700}
-.hero{padding:clamp(2.4rem,6vw,5rem) 0;background:linear-gradient(125deg,#17231c 35%,#243a2b);border-bottom:4px solid #9bae87}
-.hero h1{margin:0 0 .7rem;font-size:clamp(2.65rem,7.7vw,5.6rem);line-height:.96;letter-spacing:-.065em;color:#ecf3df}
+.hero{padding:clamp(1.5rem,4vw,3rem) 0;background:linear-gradient(125deg,#17231c 35%,#243a2b);border-bottom:4px solid #9bae87}
+.hero h1{margin:0 0 .7rem;font-size:clamp(2.3rem,5.7vw,4.6rem);line-height:.96;letter-spacing:-.065em;color:#ecf3df}
 .hero p{margin:0;max-width:60ch;color:#cbdac8;font-size:clamp(1rem,1.65vw,1.2rem);line-height:1.55}
 main{padding-block:1.6rem 3rem}
 a{color:var(--green);text-underline-offset:.22em}
@@ -66,3 +66,8 @@ table{border-collapse:collapse;width:100%;margin-top:.65rem;font-size:.84rem;tex
 td,th{padding:.48rem .42rem;vertical-align:top;border-bottom:1px solid var(--line)}
 th{font-family:var(--mono);color:var(--green)}
 @media(max-width:850px){.split{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(auto-fit,minmax(7rem,1fr))}}
+
+.registry-links{line-height:1.65}
+#federal-example h2,.split h2:first-child{margin-top:0}
+
+.hero p.hero-scope{margin-top:.8rem;font:.8rem/1.5 var(--mono)}

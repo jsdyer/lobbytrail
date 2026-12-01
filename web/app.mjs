@@ -40,7 +40,7 @@ function drawList() {
   const institution = filterCode('institution'), subject = filterCode('subject');
   const found = entries.filter(({ row, search }) => tokens.every(t => search.includes(t)) &&
     (institution === null || row[4].includes(institution)) && (subject === null || row[5].includes(subject)));
-  $('list-status').textContent = fmt.format(found.length) + ' organizations';
+  $('list-status').textContent = fmt.format(found.length) + ' registry entries';
   const children = found.slice(0, organizationsShown).map(({ row }) => {
     const button = node('button');
     button.type = 'button';
@@ -126,6 +126,7 @@ async function openOrg(row, savedYear = '', jump = false) {
   currentRows = [];
   page = 1;
   $('report-view').hidden = true;
+  $('federal-example').hidden = true;
   $('placeholder').hidden = false;
   $('placeholder').textContent = 'Opening reports for ' + row[1] + '…';
   drawList();
@@ -168,8 +169,6 @@ async function init() {
   try {
     index = await json('./index.json');
     entries = index.entries.map(row => ({ row, search: normalize([row[0], row[1], ...row[3]].join(' ')) }));
-    $('coverage').textContent = `${fmt.format(index.reports)} reports · ${index.from} to ${index.to} · Source export ${index.sourceDate}`;
-    if (index.retrievedAt) $('coverage').textContent += ` · Retrieved ${index.retrievedAt.slice(0, 10)} UTC`;
     $('snapshot-note').hidden = index.snapshotKind !== 'bundled';
     for (const [field, labels] of [['institution',index.institutions],['subject',index.subjects]]) {
       const used = new Set(index.entries.flatMap(r => r[field === 'institution' ? 4 : 5]));
@@ -177,7 +176,7 @@ async function init() {
       $(field).append(...opts.map(([name, id]) => option(name, id)));
     }
   } catch {
-    $('coverage').textContent = 'The local index could not be opened. Use the official open-data link or reload the page.';
+    $('list-status').textContent = 'The local index could not be opened. Use the official open-data link or reload the page.';
     return;
   }
   const hash = new URLSearchParams(location.hash.slice(1));

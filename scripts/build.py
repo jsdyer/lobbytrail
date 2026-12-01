@@ -5,6 +5,7 @@ from collections import Counter, defaultdict
 import csv
 from datetime import date, datetime, timezone
 from hashlib import sha256
+from html import escape
 from http.client import IncompleteRead
 import io
 import json
@@ -275,9 +276,29 @@ def main():
         restore_seed()
 
 
+def render_federal_landing(output):
+    index = json.loads((output / "index.json").read_text())
+    scope = (f'{index["reports"]:,} reports · {index["from"]} to {index["to"]} · '
+             f'Source export {index["sourceDate"]}')
+    # Keep this example stable across releases when the registration is present.
+    entry = next((row for row in index["entries"] if row[0] == 15307), None)
+    example = ""
+    if entry:
+        registry_id, name, count = entry[:3]
+        bucket = json.loads((output / "data" / f'{registry_id % index["buckets"]}.json').read_text())
+        reported, report_id, *_ = bucket[str(registry_id)][0]
+        url = f'https://lobbycanada.gc.ca/app/secure/ocl/lrs/do/cmmLgPblcVw?comlogId={int(report_id)}'
+        example = (f'The {escape(name)} has {count:,} communication reports in this export. '
+                   f'<a href="{url}">Read its filing for {escape(reported)}</a>.')
+    page = output / "index.html"
+    markup = page.read_text().replace("{{FEDERAL_SCOPE}}", escape(scope)).replace("{{FEDERAL_EXAMPLE}}", example)
+    page.write_text(markup)
+
+
 if __name__ == "__main__":
     main()
     import sys
     if "--refresh-seed" not in sys.argv:
         from toronto import publish
         publish()
+        render_federal_landing(ROOT / "dist")

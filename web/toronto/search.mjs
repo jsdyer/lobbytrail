@@ -25,8 +25,23 @@ function timeline(row, labels) {
     try {
       if (!shards.has(bucket)) shards.set(bucket,load('data/'+bucket+'.json'));
       const all = (await shards.get(bucket))[row[0]];
-      const entries = all.filter(r=>!$('year').value || r[0].startsWith($('year').value));
-      area.append(node('p',format(entries.length)+' dated communication entries'));
+      let entries = all.filter(r=>!$('year').value || r[0].startsWith($('year').value));
+      const day = url.searchParams.get('day');
+      const role = url.searchParams.get('role');
+      if (day && role && url.searchParams.get('q')?.toUpperCase() === row[0]) {
+        const filtered = entries.filter(r => r[0] === day && (labels[r[3]] || 'Unspecified role') === role);
+        const explanation = node('p',format(filtered.length)+' filed '+(filtered.length === 1 ? 'entry' : 'entries')+' for '+role+' on '+day+'. ');
+        const reset = node('a','See all dated entries for this registration');
+        const full = new URL(url);
+        full.searchParams.delete('day');
+        full.searchParams.delete('role');
+        reset.href = full.href;
+        explanation.append(reset);
+        area.append(explanation);
+        entries = filtered;
+      } else {
+        area.append(node('p',format(entries.length)+' dated communication entries'));
+      }
       const list = document.createElement('ol');
       let offset = 0;
       const more = node('button','More communication entries');
@@ -43,6 +58,7 @@ function timeline(row, labels) {
       area.textContent = 'Could not open this timeline. Close and reopen to retry.';
     }
   });
+  if ($('q').value.trim().toUpperCase() === row[0]) detail.open = true;
   return detail;
 }
 async function start() {
@@ -74,7 +90,13 @@ async function start() {
     }
     history.replaceState(null,'',url);
   }
-  $('filters').onsubmit=e=>{e.preventDefault();shown=25;render();};
+  $('filters').onsubmit=e=>{
+    e.preventDefault();
+    shown=25;
+    url.searchParams.delete('day');
+    url.searchParams.delete('role');
+    render();
+  };
   $('more').onclick=()=>{shown+=25;render();};
   render();
 }

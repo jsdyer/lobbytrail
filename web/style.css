@@ -71,3 +71,57 @@ th{font-family:var(--mono);color:var(--green)}
 #federal-example h2,.split h2:first-child{margin-top:0}
 
 .hero p.hero-scope{margin-top:.8rem;font:.8rem/1.5 var(--mono)}
+
+.office-mix { margin: .25rem 0 1.6rem; }
+.office-plot { background: #172d30; color: #eff4ea; padding: clamp(1rem, 3vw, 2rem); border-radius: .4rem .4rem 0 0; }
+.office-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem 1rem; }
+.office-context, .office-edition { font: .8rem/1.5 var(--mono); color: #c1d7ca; }
+.office-context { margin: 0 0 .2rem; }
+.office-head h2 { margin: 0; font-size: clamp(1.65rem, 4vw, 2.6rem); letter-spacing: -.05em; }
+.office-intro { max-width: 59ch; margin: .75rem 0 1rem; line-height: 1.5; }
+.office-scales { display: inline-flex; gap: .2rem; }
+.office-scales button { background: #244044; color: #e7efdf; border: 1px solid #698c86; }
+.office-scales button[aria-pressed=true] { background: #e8ecdf; color: #153236; }
+.office-key { display: flex; flex-wrap: wrap; list-style: none; gap: .38rem 1rem; margin: .65rem 0 1.2rem; padding: 0; }
+.office-key li { display: inline-flex; align-items: center; gap: .38rem; font-size: .83rem; }
+.office-key i, .office-detail th i { background: var(--role); width: .65rem; height: .65rem; flex: none; display: inline-block; }
+.office-axes { display: grid; grid-template-columns: auto 1fr; gap: .6rem; }
+.office-axis { display: flex; flex-direction: column; justify-content: space-between; padding-bottom: 1.5rem; color: #c3d6c9; font: .75rem/1 var(--mono); }
+.office-bars { display: flex; min-width: 0; gap: min(.4vw,.45rem); }
+.office-year { position: relative; padding: 0; display: flex; flex: 1; min-width: 0; flex-direction: column; align-items: stretch; text-decoration: none; color: #d4e6da; }
+.office-year:focus-visible { outline-color: #f9c269; z-index: 1; }
+.office-stack { display: flex; height: clamp(8.5rem, 17vw, 13rem); flex-direction: column-reverse; background: repeating-linear-gradient(to top, #789b8a4d 0 1px, transparent 1px 25%); border-top: 1px solid #789b8a4d; }
+.office-stack i { height: var(--count); background: var(--role); }
+.office-plot[data-scale=share] .office-stack i { height: var(--share); }
+.year-tick { display: block; text-align: center; font: .74rem/1.4 var(--mono); padding: .33rem 0 .2rem; color: #bdd1c4; }
+.office-year[aria-current=true] .year-tick, .office-year:hover .year-tick { color: white; box-shadow: inset 0 -2px #f5d899; }
+.office-edition { margin: 1rem 0 0; }
+.office-receipts { border: 1px solid var(--line); border-top: none; background: var(--sheet); padding: 1rem clamp(.65rem, 2vw, 1.5rem); }
+.office-select { flex-direction: row; align-items: center; justify-content: flex-end; font-family: inherit; }
+.office-select select { width: auto; }
+.office-detail { margin: .6rem 0 0; }
+.office-detail summary { font-size: 1rem; }
+.office-detail th, .office-detail td { border-bottom: 1px solid var(--line); padding: .5rem .35rem; text-align: left; }
+.office-detail td { font-variant-numeric: tabular-nums; }
+.office-detail small { display: block; font-size: .78rem; }
+.office-detail th i { margin-right: .4rem; }
+.office-detail p, .office-caption { margin: .8rem 0 .1rem; line-height: 1.5; }
+.office-caption { color: var(--muted); font-size: .9rem; }
+@media(max-width:820px) {
+  .year-tick { font-size: .64rem; }
+  .office-year:not([aria-current=true]):not(:first-child):not(:last-child):not(:nth-child(4n+1)) .year-tick { color: transparent; }
+}
+@media(max-width:560px) {
+  .office-bars { gap: 2px; }
+  .office-axes { gap: .28rem; }
+  .year-tick { font-size: .61rem; }
+  .office-year:first-child .year-tick { text-align:left; }
+  .office-year:last-child .year-tick { direction: rtl; }
+  .office-year[aria-current=true] + .office-year .year-tick, .office-year:has(+ .office-year[aria-current=true]) .year-tick { color: transparent; }
+  .office-year[aria-current=true] .year-tick { box-shadow: inset 0 -3px #f5d899; }
+  .office-detail table { table-layout: fixed; font-size: .84rem; }
+  .office-detail th:first-child { width: 32%; }
+  .office-detail th:last-child { width: 31%; }
+  .office-detail small { font-size: .71rem; }
+  .office-key { gap: .26rem .75rem; }
+}

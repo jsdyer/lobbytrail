@@ -13,6 +13,7 @@ from urllib.parse import urlencode
 from xml.etree import ElementTree as ET
 from zipfile import ZipFile
 from public_download import download_bytes
+from office_mix import office_mix
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = 'https://coolcode.ca/lobbytrail/'
@@ -142,9 +143,10 @@ def publish(dist=None):
         rows = ''.join(f'<tr><th scope="row">{escape(y)}</th><td>{annual[y]:,}</td></tr>' for y in sorted(annual,reverse=True))
         query = urlencode({'subject':subject})
         path = 'results/'+slug+'/'
-        html = report+f'<p><a href="../../toronto/?{query}">Search these registrations and communication timelines</a></p>'+compare+f'<table><thead><tr><th>Communication year</th><th>Dated entries</th></tr></thead><tbody>{rows}</tbody></table><p>One interaction can produce more than one row for offices or participants. Each subject can appear on multiple registrations. Counts describe filed entries and do not establish policy outcomes.</p>'
+        chart = office_mix(data, selected, labels, index['sourceDate'], title, subject)
+        html = chart+report+f'<p><a href="../../toronto/?{query}">Search these registrations and communication timelines</a></p>'+compare+f'<table><thead><tr><th>Communication year</th><th>Dated entries</th></tr></thead><tbody>{rows}</tbody></table><p>One interaction can produce more than one row for offices or participants. Each subject can appear on multiple registrations. Counts describe filed entries and do not establish policy outcomes.</p>'
         target = dist/path;target.mkdir(parents=True,exist_ok=True)
-        (target/'index.html').write_text(page(path,title,'Toronto subject registrations and their reported communications by year.',html))
+        (target/'index.html').write_text(page(path,title,f'Explore office roles in {title.lower()} filings, compare annual counts and shares, and open dated subject registrations.',html))
         result_links.append(f'<li><a href="{BASE+path}">{title}</a></li>')
     links = '<ul>'+''.join(result_links)+'</ul>'
     (dist/'results/index.html').write_text(page('results/','Toronto lobbying results','Explore dated city filings by subject.',links))

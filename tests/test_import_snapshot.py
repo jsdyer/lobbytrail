@@ -57,7 +57,7 @@ class ImportSnapshotTests(unittest.TestCase):
 
     def test_local_download_survives_offline_rebuild_without_network_or_redating(self):
         self.archive()
-        with patch.object(build, "download", side_effect=AssertionError("Must stay offline")):
+        with patch.dict("os.environ", {"GITHUB_ACTIONS": "false"}), patch.object(build, "download", side_effect=AssertionError("Must stay offline")):
             index = import_snapshot.import_snapshot(self.path, "2026-11-24T06:00:00-07:00", self.now)
             build.restore_seed()
         restored = json.loads((self.root / "dist/index.json").read_text())
@@ -68,6 +68,25 @@ class ImportSnapshotTests(unittest.TestCase):
         self.assertEqual(restored["retrievedAt"], restored["checkedAt"])
         self.assertEqual(len(list((self.root / "dist/data").glob("*.json"))), 64)
         self.assertFalse((self.seed / ("a" * 64 + ".zip")).exists())
+        receipt=json.loads((self.root / "dist/source-receipt.json").read_text())
+        self.assertEqual(receipt["method"],"independent-file-import")
+        self.assertEqual(receipt["checkedAt"],restored["checkedAt"])
+        self.assertEqual(receipt["organizations"],1)
+        self.assertEqual(receipt["reports"],50_001)
+        self.assertEqual(receipt["sourceBytes"],self.path.stat().st_size)
+        # A changed manifest, mismatched count or future evidence must fail before publication.
+        manifest=json.loads((self.seed / "manifest.json").read_text())
+        for key,value in (("seedSha256","0"*64), ("sourceSha256","0"*64), ("reports",0),
+                          ("sourceUrl","https://example.org/file.zip"),("checkedAt","2000-01-01T00:00:00Z"),
+                          ("checkedAt","9999-01-01T00:00:00Z")):
+            bad={**manifest, "sourceReceipt":{**receipt,key:value}}
+            if key=="checkedAt":
+                bad["checkedAt"]=value
+            with self.subTest(key=key,value=value):
+                (self.seed/"manifest.json").write_text(json.dumps(bad))
+                with self.assertRaises(ValueError):
+                    build.restore_seed()
+                self.assertEqual(json.loads((self.root / "dist/source-receipt.json").read_text()),receipt)
 
     def test_incomplete_download_preserves_previous_snapshot(self):
         self.archive(count=2)

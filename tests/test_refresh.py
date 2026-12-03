@@ -2,6 +2,7 @@
 from contextlib import redirect_stdout
 import io
 import json
+from datetime import datetime, timezone
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
@@ -81,8 +82,13 @@ class RefreshTests(unittest.TestCase):
             manifest["sourceSha256"]=sha256(stub.getvalue()).hexdigest()
             target.write_text(json.dumps(manifest))
             original=(root/"data/seed"/(manifest["sha256"]+".zip")).read_bytes()
-            stamp="2026-11-24T09:00:00+00:00"
-            with patch.object(build,"ROOT",root),patch.object(sys,"argv",["build.py","--refresh-seed"]),patch.object(build,"download",return_value=stub.getvalue()),patch.object(build,"build",return_value={"sourceDate":manifest["sourceDate"],"checkedAt":stamp}):
+            with ZipFile(io.BytesIO(original)) as archive:
+                fresh=json.loads(archive.read("index.json"))
+            stamp=datetime.now(timezone.utc).isoformat(timespec="seconds")
+            fresh.update(retrievedAt=stamp, checkedAt=stamp)
+            manifest.pop("sourceReceipt",None)  # exercise migration from the legacy manifest
+            target.write_text(json.dumps(manifest))
+            with patch.dict("os.environ", {"GITHUB_ACTIONS":"true"}), patch.object(build,"ROOT",root),patch.object(sys,"argv",["build.py","--refresh-seed"]),patch.object(build,"download",return_value=stub.getvalue()),patch.object(build,"build",return_value=fresh):
                 build.main()
             self.assertEqual(json.loads(target.read_text())["checkedAt"],stamp)
             self.assertEqual((root/"data/seed"/(manifest["sha256"]+".zip")).read_bytes(),original)
@@ -90,6 +96,11 @@ class RefreshTests(unittest.TestCase):
             index=json.loads((root/"dist/index.json").read_text())
             self.assertEqual(index["checkedAt"],stamp)
             self.assertNotEqual(index["retrievedAt"],stamp)
+            receipt=json.loads((root/"dist/source-receipt.json").read_text())
+            self.assertEqual(receipt["method"],"github-actions-https")
+            self.assertEqual(receipt["sourceSha256"],sha256(stub.getvalue()).hexdigest())
+            self.assertEqual(receipt["sourceBytes"],len(stub.getvalue()))
+            self.assertEqual(receipt["seedSha256"],sha256(original).hexdigest())
 
     def test_incomplete_official_export_cannot_become_the_new_snapshot(self):
         stub = io.BytesIO()
@@ -101,6 +112,26 @@ class RefreshTests(unittest.TestCase):
             with self.assertRaises(KeyError):
                 build.main()
             persist.assert_not_called()
+
+    def test_only_exact_committed_manifest_pins_the_public_receipt(self):
+        import subprocess
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            path = root / "data/seed/manifest.json"
+            path.parent.mkdir(parents=True)
+            manifest = {"sourceReceipt":{"schema":1}}
+            path.write_text(json.dumps(manifest))
+            with patch.object(build, "ROOT", root):
+                self.assertNotIn("manifestCommit", build.public_receipt(manifest))
+                git = ["git", "-C", temp, "-c", "user.name=Receipt test", "-c", "user.email=receipt@example.invalid"]
+                subprocess.run(git + ["init", "-q"], check=True)
+                subprocess.run(git + ["add", "data/seed/manifest.json"], check=True)
+                subprocess.run(git + ["commit", "-qm", "Fixture manifest"], check=True)
+                commit = subprocess.check_output(git + ["rev-parse", "HEAD"]).decode().strip()
+                self.assertEqual(build.public_receipt(manifest)["manifestCommit"], commit)
+                self.assertNotIn("manifestCommit", manifest["sourceReceipt"])
+                path.write_text(json.dumps(manifest, indent=2))
+                self.assertNotIn("manifestCommit", build.public_receipt(manifest))
 
 
 if __name__ == "__main__":

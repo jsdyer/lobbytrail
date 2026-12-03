@@ -47,7 +47,19 @@ but unchanged export is still a real new acquisition; it can be saved with its r
 
 The existing Pages workflow tests and publishes this data-only push without downloading
 the source again. Verify the [Pages run](https://github.com/jsdyer/lobbytrail/actions/workflows/pages.yml)
-and the live [index metadata](https://coolcode.ca/lobbytrail/index.json).
+and the live [index metadata](https://coolcode.ca/lobbytrail/index.json). The
+[acquisition receipt](https://coolcode.ca/lobbytrail/source-receipt.json) identifies
+the acquisition method, official URL, actual check time, export edition, original
+ZIP byte length and SHA-256, compact seed SHA-256, report count and organization
+count. Both a direct `--refresh-seed` and a validated local file import save this
+evidence in the same `data/seed/manifest.json` as the archive reference.
+On a Git checkout, a published `manifestCommit` pins the exact committed manifest
+that readers can inspect. An uncommitted or offline copy omits that optional field.
+An offline rebuild validates the receipt against the compact archive and publishes
+it with its original date. A hosted HTTP 403 is still recorded as a failed hosted
+download. The federal open-data catalogue points to the same ZIP. The registry's
+reporting-period CSV contains counts by registrant and cannot reproduce individual
+report dates, institutions, subjects and amendments.
 `build.py --input` remains a local preview command; **use `import_snapshot.py` to save
 the data for publication**. A manual publication does not prove the online collector
 has recovered, so the watchdog may continue its six-hour recovery attempts.

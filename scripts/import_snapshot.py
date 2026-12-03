@@ -41,7 +41,7 @@ def import_snapshot(path, retrieved_at, now=None):
         raise ValueError("The source export date is later than the download date")
     # The same parser, completeness checks and seed validation as an online refresh.
     # Only generated dist/ changes before this validated snapshot is saved.
-    build.preserve_snapshot(index, sha256(payload).hexdigest())
+    build.preserve_snapshot(index, sha256(payload).hexdigest(), len(payload), file_import=True)
     print("Saved verified data/seed/ snapshot. Review and commit data/seed/ together.")
     return index
 

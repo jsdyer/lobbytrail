@@ -9,8 +9,11 @@ from html import escape
 from http.client import IncompleteRead
 import io
 import json
+import os
 from pathlib import Path
+import re
 from shutil import copytree, rmtree
+import subprocess
 from tempfile import TemporaryDirectory
 from time import sleep
 from urllib.error import URLError
@@ -57,6 +60,61 @@ def prepare_output():
 
 def seed_manifest():
     return json.loads((ROOT / "data/seed/manifest.json").read_text())
+
+
+def receipt_fields(manifest, index):
+    return {"schema": 1, "sourceUrl": SOURCE, "sourceSha256": manifest["sourceSha256"],
+            "sourceDate": manifest["sourceDate"], "checkedAt": manifest["checkedAt"],
+            "seedSha256": manifest["sha256"], "reports": index["reports"],
+            "organizations": len(index["entries"])}
+
+
+def acquisition_time(value):
+    stamp = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    if stamp.tzinfo is None or stamp > datetime.now(timezone.utc):
+        raise ValueError("Acquisition time must be a real instant in the past")
+    return stamp
+
+
+def validate_receipt(manifest, index):
+    receipt = manifest["sourceReceipt"]
+    expected = receipt_fields(manifest, index)
+    if not isinstance(receipt, dict) or any(receipt.get(k) != v for k, v in expected.items()):
+        raise ValueError("Source receipt does not match the verified seed manifest and report counts")
+    if (not all(re.fullmatch(r"[0-9a-f]{64}", receipt[k]) for k in ("sourceSha256", "seedSha256"))
+            or type(receipt.get("sourceBytes")) is not int or not 0 < receipt["sourceBytes"] <= LIMIT
+            or receipt.get("method") not in {"independent-https", "independent-file-import",
+                                              "github-actions-https", "github-actions-file-import"}):
+        raise ValueError("Invalid source receipt method, digest or byte count")
+    stamp = acquisition_time(receipt["checkedAt"])
+    if stamp.date() < date.fromisoformat(receipt["sourceDate"]) or stamp < acquisition_time(index["retrievedAt"]):
+        raise ValueError("Source receipt predates the export or its retained acquisition")
+
+
+def attach_receipt(manifest, index, source_bytes, *, file_import):
+    environment = "github-actions" if os.getenv("GITHUB_ACTIONS") == "true" else "independent"
+    operation = "file-import" if file_import else "https"
+    manifest["sourceReceipt"] = {**receipt_fields(manifest, index), "sourceBytes": source_bytes,
+                                 "method": f"{environment}-{operation}"}
+    validate_receipt(manifest, index)
+
+
+def public_receipt(manifest):
+    """Pin the published proof only when this exact manifest is present at HEAD."""
+    receipt = manifest["sourceReceipt"].copy()
+    path = "data/seed/manifest.json"
+    try:
+        git = ["git", "-C", str(ROOT)]
+        revision = subprocess.check_output(git + ["rev-parse", "--verify", "HEAD^{commit}"],
+                                           stderr=subprocess.DEVNULL, timeout=5).decode().strip()
+        if re.fullmatch(r"[0-9a-f]{40}", revision):
+            blob = subprocess.check_output(git + ["show", f"{revision}:{path}"],
+                                           stderr=subprocess.DEVNULL, timeout=5)
+            if blob == (ROOT / path).read_bytes() and json.loads(blob) == manifest:
+                receipt["manifestCommit"] = revision
+    except (OSError, subprocess.SubprocessError):
+        pass  # A local source directory without Git can still serve its full receipt.
+    return receipt
 
 
 def archive_path(directory, manifest):
@@ -110,17 +168,22 @@ def restore_seed():
         index = validate_seed(archive)
         if index["sourceDate"] != manifest["sourceDate"]:
             raise ValueError("Bundled export date differs from its manifest")
+        if "sourceReceipt" in manifest:
+            validate_receipt(manifest, index)
         dist = prepare_output()
         index["snapshotKind"] = "bundled"
         index["checkedAt"] = manifest.get("checkedAt", index.get("retrievedAt"))
         write(dist / "index.json", index)
+        if "sourceReceipt" in manifest:
+            write(dist / "source-receipt.json", public_receipt(manifest))
         for i in range(BUCKETS):
             name = f"data/{i}.json"
             (dist / name).write_bytes(archive.read(name))
     print(f"Restored source export {index['sourceDate']} with {index['reports']:,} reports", flush=True)
+    return index
 
 
-def preserve_snapshot(index, source_hash):
+def preserve_snapshot(index, source_hash, source_bytes, *, file_import=False):
     """Archive exactly the browser data, validating it before touching the committed seed."""
     seed = ROOT / "data" / "seed"
     dist = ROOT / "dist"
@@ -136,6 +199,7 @@ def preserve_snapshot(index, source_hash):
         previous = archive_path(seed, seed_manifest())
         manifest = {"sha256": sha256(payload).hexdigest(), "sourceDate": index["sourceDate"],
                     "sourceSha256": source_hash, "checkedAt": index.get("checkedAt")}
+        attach_receipt(manifest, index, source_bytes, file_import=file_import)
         destination = archive_path(seed, manifest)
         (staged / "snapshot.zip").write_bytes(payload)
         (staged / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
@@ -256,19 +320,24 @@ def main():
         if date.fromisoformat(index["sourceDate"]) < date.fromisoformat(manifest["sourceDate"]):
             raise ValueError("Official export predates the stored snapshot")
         if args.refresh_seed:
+            if manifest.get("checkedAt") and acquisition_time(index["checkedAt"]) < acquisition_time(manifest["checkedAt"]):
+                raise ValueError("Source acquisition predates the last verified check")
             if source_hash == manifest["sourceSha256"]:
-                restore_seed()  # verify the retained archive before declaring success
+                restored = restore_seed()
+                if index["reports"] != restored["reports"] or index["entries"] != restored["entries"]:
+                    raise ValueError("Unchanged source does not reproduce the retained organization index")
                 manifest["checkedAt"] = index["checkedAt"]
+                attach_receipt(manifest, restored, len(payload), file_import=False)
                 target = ROOT / "data/seed/manifest.json"
                 temporary = target.with_suffix(".tmp")
                 temporary.write_text(json.dumps(manifest, indent=2) + "\n")
                 temporary.replace(target)
-                restored = json.loads((ROOT / "dist/index.json").read_text())
                 restored["checkedAt"] = index["checkedAt"]
                 write(ROOT / "dist/index.json", restored)
+                write(ROOT / "dist/source-receipt.json", public_receipt(manifest))
                 print("Official archive is unchanged; successful check recorded")
             else:
-                preserve_snapshot(index, source_hash)
+                preserve_snapshot(index, source_hash, len(payload))
     except (URLError, TimeoutError, IncompleteRead, BadZipFile, KeyError, ValueError) as exc:
         if args.refresh_seed:
             raise
@@ -290,9 +359,12 @@ def render_federal_landing(output):
         url = f'https://lobbycanada.gc.ca/app/secure/ocl/lrs/do/cmmLgPblcVw?comlogId={int(report_id)}'
         example = (f'The {escape(name)} has {count:,} communication reports in this export. '
                    f'<a href="{url}">Read its filing for {escape(reported)}</a>.')
+    receipt_link = ""
+    if (output / "source-receipt.json").is_file():
+        receipt_link = '<p><a href="source-receipt.json">Verify the federal export download</a></p>'
     page = output / "index.html"
     markup = page.read_text().replace("{{FEDERAL_SCOPE}}", escape(scope)).replace("{{FEDERAL_EXAMPLE}}", example)
-    page.write_text(markup)
+    page.write_text(markup.replace("{{FEDERAL_RECEIPT}}", receipt_link))
 
 
 if __name__ == "__main__":

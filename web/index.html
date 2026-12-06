@@ -21,13 +21,16 @@
   <section class="panel" id="detail" aria-label="Organization reports"><div id="federal-example"><h2>Inside the federal registry</h2><p>{{FEDERAL_EXAMPLE}}</p><p class="muted">Search an organization to see its reports by year. The federal index covers in-house registrations and counts each communication report once, even when it names several institutions or subjects.</p>{{FEDERAL_RECEIPT}}<p id="snapshot-note" class="muted" hidden>The federal export is checked weekly. <a href="https://lobbycanada.gc.ca/app/secure/ocl/lrs/do/cmmnctnsByRprtngPrd?lang=eng">Browse the Commissioner’s reports by month</a> without downloading the ZIP.</p></div><p id="placeholder" role="status" hidden></p><div id="report-view" hidden>
     <p class="metadata" id="report-label"></p><h2 id="org-title" tabindex="-1"></h2>
     <label>Communication year<select id="year"><option value="">All years</option></select></label>
-    <p class="status" id="report-status" role="status"></p>
+    <p class="status" id="report-status" role="status" tabindex="-1"></p>
+    <div id="active-filters"></div>
+    <button id="clear-filters" type="button" hidden>Clear report filters</button>
     <div class="metrics" id="metrics"></div>
+    <p class="muted">Select a bar to filter the reports and CSV. Select it again to clear that filter. The year chart keeps all years in view. The other charts show the ten most common entries in the matching reports. One report can name several entries.</p><button type="button" id="jump-to-reports">Go to matching reports</button>
     <details open><summary>Report history by year</summary><div id="history" class="barlist"></div></details>
     <details><summary>Most frequently named institutions</summary><div id="institutions" class="barlist"></div></details>
     <details><summary>Most frequently named subject areas</summary><div id="subjects" class="barlist"></div></details>
     <div class="actions"><button type="button" id="export">Download report CSV</button><button type="button" id="share">Copy link</button></div>
-    <div class="table-wrap"><table><thead><tr><th>Date</th><th>Institutions and subjects</th><th>Official report</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <div class="table-wrap" id="report-table" tabindex="-1"><table><thead><tr><th>Date</th><th>Institutions and subjects</th><th>Official report</th></tr></thead><tbody id="rows"></tbody></table></div>
     <nav id="paging" class="pagination" aria-label="Report pages"><button type="button" id="previous">Previous</button><span id="page-status" class="metadata"></span><button type="button" id="next">Next</button></nav>
   </div></section>
 </div></main>

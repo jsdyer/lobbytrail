@@ -31,6 +31,7 @@ function saveLink() {
   const params = new URLSearchParams();
   if (current) params.set('org', current[0]);
   for (const field of ['query', 'institution', 'subject', 'year']) if ($(field).value) params.set(field, $(field).value);
+  if (current && page > 1) params.set('page', page);
   const hash = params.toString();
   history.replaceState(null, '', hash ? '#' + hash : location.pathname);
 }
@@ -56,8 +57,19 @@ function drawList() {
 
 function bars(id, grouping, fallback) {
   const max = Math.max(1, ...grouping.map(x => x[1]));
-  const rows = grouping.map(([label, count]) => {
-    const item = node('div', undefined, 'bar-item');
+  const field = {history:'year', institutions:'institution', subjects:'subject'}[id];
+  const rows = grouping.map(([label, count, code = label]) => {
+    const item = node('button', undefined, 'bar-item');
+    const active = $(field).value === String(code);
+    item.type = 'button';
+    item.dataset.code = code;
+    item.setAttribute('aria-pressed', String(active));
+    item.addEventListener('click', () => {
+      $(field).value = active ? '' : String(code);
+      $(field).dispatchEvent(new Event('change'));
+      const replacement = Array.from($(id).querySelectorAll('button')).find(b => b.dataset.code === String(code));
+      (replacement || $('report-status')).focus();
+    });
     const bar = node('span', undefined, 'bar');
     const fill = node('i');
     fill.style.width = (count / max * 100) + '%';
@@ -72,7 +84,7 @@ function bars(id, grouping, fallback) {
 function tally(rows, col, names) {
   const counts = new Map();
   for (const row of rows) for (const id of row[col]) counts.set(id, (counts.get(id) || 0) + 1);
-  return [...counts].sort((a,b) => b[1] - a[1]).slice(0, 10).map(([id, count]) => [names[id], count]);
+  return [...counts].sort((a,b) => b[1] - a[1]).slice(0, 10).map(([id, count]) => [names[id], count, id]);
 }
 
 function metric(value, text) {
@@ -96,6 +108,9 @@ function drawReports() {
   bars('subjects', tally(filtered, 3, index.subjects), 'No listed subjects for these reports.');
   $('report-status').textContent = fmt.format(filtered.length) + ' report' + (filtered.length === 1 ? '' : 's') + ' match.';
   $('metrics').replaceChildren(metric(filtered.length,'Reports'), metric(new Set(filtered.flatMap(r => r[2])).size,'Institutions'), metric(new Set(filtered.flatMap(r => r[3])).size,'Subject areas'));
+  const labels = ['year','institution','subject'].filter(id => $(id).value).map(id => $(id).selectedOptions[0].textContent);
+  $('active-filters').textContent = labels.join(' · ');
+  $('clear-filters').hidden = !labels.length;
   const pages = Math.max(1, Math.ceil(filtered.length / perPage));
   page = Math.min(pages, Math.max(1, page));
   $('rows').replaceChildren(...filtered.slice((page - 1) * perPage, page * perPage).map(row => {
@@ -120,11 +135,11 @@ function drawReports() {
   saveLink();
 }
 
-async function openOrg(row, savedYear = '', jump = false) {
+async function openOrg(row, savedYear = '', jump = false, savedPage = 1) {
   const request = ++selection;
   current = row;
   currentRows = [];
-  page = 1;
+  page = Number.isSafeInteger(savedPage) && savedPage > 0 ? savedPage : 1;
   $('report-view').hidden = true;
   $('federal-example').hidden = true;
   $('placeholder').hidden = false;
@@ -195,6 +210,15 @@ async function init() {
     button.disabled = false;
   }
   $('year').addEventListener('change', () => { page = 1; drawReports(); });
+  $('jump-to-reports').addEventListener('click', () => $('report-table').focus());
+  $('clear-filters').addEventListener('click', () => {
+    for (const id of ['institution','subject','year']) $(id).value = '';
+    organizationsShown = 14;
+    page = 1;
+    drawList();
+    drawReports();
+    $('report-status').focus();
+  });
   $('previous').addEventListener('click', () => { page--; drawReports(); });
   $('next').addEventListener('click', () => { page++; drawReports(); });
   $('export').addEventListener('click', exportCSV);
@@ -203,7 +227,7 @@ async function init() {
     catch { $('report-status').textContent = 'Copy the URL from your browser’s address bar.'; }
   });
   const select = entries.find(e => e.row[0] === Number(hash.get('org')));
-  if (select) openOrg(select.row, savedYear);
+  if (select) openOrg(select.row, savedYear, true, Number(hash.get('page')));
   else drawList();
 }
 init();

@@ -125,3 +125,7 @@ th{font-family:var(--mono);color:var(--green)}
   .office-detail small { font-size: .71rem; }
   .office-key { gap: .26rem .75rem; }
 }
+
+button.bar-item { width:100%; min-width:0; text-align:left; overflow-wrap:anywhere; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) max-content; min-height:44px }
+button.bar-item[aria-pressed=true] { background:var(--sage); border:2px solid var(--green); font-weight:bold }
+#active-filters:not(:empty) { overflow-wrap:anywhere; margin-bottom:.5rem }

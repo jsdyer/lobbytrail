@@ -8,6 +8,9 @@
 <header><nav class="wrap mast" aria-label="Site"><a href="./">Lobby Trail</a><a href="https://coolcode.ca/#workbench">CoolCode.ca</a><a href="https://lobbycanada.gc.ca/en/open-data/">Official open data ↗</a></nav>
 <div class="hero"><div class="wrap"><h1>Search lobbying records in Canada</h1><p>Use Lobby Trail to find which federal institutions an organization reported contacting, when the communication took place and which subjects it disclosed.</p><p class="hero-scope" id="coverage">{{FEDERAL_SCOPE}}</p></div></div></header>
 <main id="main" class="wrap">
+<section aria-label="Federal export checks"><p id="acquisition" hidden></p>
+{{FEDERAL_RECEIPT}}
+<p class="muted"><a href="https://github.com/jsdyer/lobbytrail/actions/workflows/refresh.yml">Federal download attempts on GitHub</a> can fail even when an independent download succeeds. The receipt identifies how the displayed copy was checked.</p></section>
 <nav class="registry-links" aria-label="Toronto lobbying registry"><strong>Looking for Toronto?</strong> <a href="./toronto/">Search municipal lobbying records</a> · <a href="./results/toronto-transit-lobbying/#office-mix">Explore office roles in Toronto transit lobbying</a></nav>
 <div class="split" style="margin-top:1rem">
   <section class="panel" aria-labelledby="org-heading">
@@ -18,7 +21,7 @@
     <div class="list"><label>Reported institution<select id="institution"><option value="">Any institution</option></select></label><label>Reported subject<select id="subject"><option value="">Any subject</option></select></label></div>
     <p id="list-status" class="status" role="status"></p><div id="organizations" class="list" aria-label="Matching organizations"></div><button id="more-orgs" type="button" hidden>More organizations</button>
   </section>
-  <section class="panel" id="detail" aria-label="Organization reports"><div id="federal-example"><h2>Inside the federal registry</h2><p>{{FEDERAL_EXAMPLE}}</p><p class="muted">Search an organization to see its reports by year. The federal index covers in-house registrations and counts each communication report once, even when it names several institutions or subjects.</p>{{FEDERAL_RECEIPT}}<p id="snapshot-note" class="muted" hidden>The federal export is checked weekly. <a href="https://lobbycanada.gc.ca/app/secure/ocl/lrs/do/cmmnctnsByRprtngPrd?lang=eng">Browse the Commissioner’s reports by month</a> without downloading the ZIP.</p></div><p id="placeholder" role="status" hidden></p><div id="report-view" hidden>
+  <section class="panel" id="detail" aria-label="Organization reports"><div id="federal-example"><h2>Inside the federal registry</h2><p>{{FEDERAL_EXAMPLE}}</p><p class="muted">Search an organization to see its reports by year. The federal index covers in-house registrations and counts each communication report once, even when it names several institutions or subjects.</p><p id="snapshot-note" class="muted" hidden>A weekly job requests the federal export. <a href="https://lobbycanada.gc.ca/app/secure/ocl/lrs/do/cmmnctnsByRprtngPrd?lang=eng">Browse the Commissioner’s reports by month</a> without downloading the ZIP.</p></div><p id="placeholder" role="status" hidden></p><div id="report-view" hidden>
     <p class="metadata" id="report-label"></p><h2 id="org-title" tabindex="-1"></h2>
     <label>Communication year<select id="year"><option value="">All years</option></select></label>
     <p class="status" id="report-status" role="status" tabindex="-1"></p>

@@ -17,6 +17,8 @@ def check(url):
         errors = []
         page.on("pageerror", lambda error: errors.append(str(error)))
         page.goto(url, wait_until="domcontentloaded")
+        if page.locator('a[href="source-receipt.json"]').count():
+            expect(page.locator("#acquisition")).to_contain_text("UTC · export dated", timeout=30000)
         page.locator("#organizations button").first.click()
         bar = page.locator("#history button").last
         year = bar.get_attribute("data-code")

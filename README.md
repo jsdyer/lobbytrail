@@ -10,6 +10,8 @@ The [Office of the Commissioner of Lobbying](https://lobbycanada.gc.ca/en/open-d
 
 Run `python3 scripts/build.py` and serve `dist/` over HTTP. Pass `--input /path/to/communications.zip` to rebuild from a saved official download. Pass `--seed` to use the bundled snapshot explicitly. Python's standard library is sufficient. The organization directory loads once; the browser fetches just the compact report shard for a selected organization.
 
+The landing page shows the acquisition method and UTC check time when the receipt matches the displayed edition, check time and counts. Follow the separate federal workflow link to check hosted attempts. A Pages build can publish an independently verified copy while the hosted download remains blocked.
+
 ## Publish a file downloaded in your browser
 
 Download the [official communication reports ZIP](https://lobbycanada.gc.ca/media/mqbbmaqk/communications_ocl_cal.zip)

@@ -180,9 +180,31 @@ function exportCSV() {
   setTimeout(() => URL.revokeObjectURL(url), 3000);
 }
 
+async function showReceipt() {
+  if (!document.querySelector('a[href="source-receipt.json"]')) return;
+  try {
+    const r = await json('./source-receipt.json');
+    if (r.sourceDate !== index.sourceDate || r.checkedAt !== index.checkedAt ||
+        r.reports !== index.reports || r.organizations !== index.entries.length) return;
+    const methods = {
+      'independent-https': 'Independent HTTPS download',
+      'independent-file-import': 'Independent file import',
+      'github-actions-https': 'GitHub Actions HTTPS download',
+      'github-actions-file-import': 'File imported through GitHub Actions',
+    };
+    if (!Object.hasOwn(methods, r.method)) return;
+    const when = new Date(r.checkedAt).toISOString().slice(0, 16).replace('T', ' ');
+    $('acquisition').textContent = 'Last verified copy · ' + methods[r.method] + ' · ' + when + ' UTC · export dated ' + r.sourceDate;
+    $('acquisition').hidden = false;
+  } catch {
+    // A missing or temporarily mismatched receipt must not block registry search.
+  }
+}
+
 async function init() {
   try {
     index = await json('./index.json');
+    showReceipt();
     entries = index.entries.map(row => ({ row, search: normalize([row[0], row[1], ...row[3]].join(' ')) }));
     $('snapshot-note').hidden = index.snapshotKind !== 'bundled';
     for (const [field, labels] of [['institution',index.institutions],['subject',index.subjects]]) {

@@ -1,0 +1,196 @@
+{
+  "source": "https://lda.gov/api/v1/filings/",
+  "notice": "Senate Office of Public Records cannot vouch for the data or analyses derived from these data after the data have been retrieved from LDA.gov.",
+  "checked": "2026-12-12T21:24:18Z",
+  "quarters": [
+    {
+      "year": 2020,
+      "quarter": 1,
+      "reports": 15514,
+      "noActivity": 2131,
+      "amendments": 851
+    },
+    {
+      "year": 2020,
+      "quarter": 2,
+      "reports": 16043,
+      "noActivity": 2209,
+      "amendments": 814
+    },
+    {
+      "year": 2020,
+      "quarter": 3,
+      "reports": 15923,
+      "noActivity": 2344,
+      "amendments": 627
+    },
+    {
+      "year": 2020,
+      "quarter": 4,
+      "reports": 15609,
+      "noActivity": 2375,
+      "amendments": 492
+    },
+    {
+      "year": 2021,
+      "quarter": 1,
+      "reports": 16100,
+      "noActivity": 2423,
+      "amendments": 724
+    },
+    {
+      "year": 2021,
+      "quarter": 2,
+      "reports": 17116,
+      "noActivity": 2265,
+      "amendments": 830
+    },
+    {
+      "year": 2021,
+      "quarter": 3,
+      "reports": 17564,
+      "noActivity": 2304,
+      "amendments": 740
+    },
+    {
+      "year": 2021,
+      "quarter": 4,
+      "reports": 17500,
+      "noActivity": 2380,
+      "amendments": 663
+    },
+    {
+      "year": 2022,
+      "quarter": 1,
+      "reports": 17881,
+      "noActivity": 2465,
+      "amendments": 620
+    },
+    {
+      "year": 2022,
+      "quarter": 2,
+      "reports": 18252,
+      "noActivity": 2332,
+      "amendments": 813
+    },
+    {
+      "year": 2022,
+      "quarter": 3,
+      "reports": 18210,
+      "noActivity": 2407,
+      "amendments": 657
+    },
+    {
+      "year": 2022,
+      "quarter": 4,
+      "reports": 17912,
+      "noActivity": 2443,
+      "amendments": 682
+    },
+    {
+      "year": 2023,
+      "quarter": 1,
+      "reports": 18107,
+      "noActivity": 2453,
+      "amendments": 860
+    },
+    {
+      "year": 2023,
+      "quarter": 2,
+      "reports": 18390,
+      "noActivity": 2392,
+      "amendments": 792
+    },
+    {
+      "year": 2023,
+      "quarter": 3,
+      "reports": 18484,
+      "noActivity": 2500,
+      "amendments": 642
+    },
+    {
+      "year": 2023,
+      "quarter": 4,
+      "reports": 18306,
+      "noActivity": 2515,
+      "amendments": 663
+    },
+    {
+      "year": 2024,
+      "quarter": 1,
+      "reports": 18898,
+      "noActivity": 2311,
+      "amendments": 849
+    },
+    {
+      "year": 2024,
+      "quarter": 2,
+      "reports": 19016,
+      "noActivity": 2296,
+      "amendments": 687
+    },
+    {
+      "year": 2024,
+      "quarter": 3,
+      "reports": 18894,
+      "noActivity": 2435,
+      "amendments": 697
+    },
+    {
+      "year": 2024,
+      "quarter": 4,
+      "reports": 18639,
+      "noActivity": 2480,
+      "amendments": 831
+    },
+    {
+      "year": 2025,
+      "quarter": 1,
+      "reports": 19912,
+      "noActivity": 2480,
+      "amendments": 927
+    },
+    {
+      "year": 2025,
+      "quarter": 2,
+      "reports": 20930,
+      "noActivity": 2342,
+      "amendments": 984
+    },
+    {
+      "year": 2025,
+      "quarter": 3,
+      "reports": 21122,
+      "noActivity": 2541,
+      "amendments": 589
+    },
+    {
+      "year": 2025,
+      "quarter": 4,
+      "reports": 20952,
+      "noActivity": 2699,
+      "amendments": 624
+    },
+    {
+      "year": 2026,
+      "quarter": 1,
+      "reports": 21864,
+      "noActivity": 2505,
+      "amendments": 567
+    },
+    {
+      "year": 2026,
+      "quarter": 2,
+      "reports": 22018,
+      "noActivity": 2503,
+      "amendments": 503
+    },
+    {
+      "year": 2026,
+      "quarter": 3,
+      "reports": 21905,
+      "noActivity": 2638,
+      "amendments": 380
+    }
+  ]
+}

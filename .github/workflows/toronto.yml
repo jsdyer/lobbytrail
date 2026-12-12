@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: '47 13 * * *'
   workflow_dispatch:
+    inputs:
+      us_only:
+        description: 'Check only the U.S. quarterly filing totals'
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths:
@@ -20,7 +25,7 @@ concurrency:
 
 jobs:
   refresh:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && !inputs.us_only
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
@@ -41,6 +46,34 @@ jobs:
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
             git commit -m 'Refresh Toronto lobbying activity'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+
+  us-filings:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Count quarterly reports, no-activity reports and amendments
+        env:
+          LDA_API_KEY: ${{ secrets.LDA_API_KEY }}
+        run: python3 scripts/lda.py
+      - name: Save only verified counts
+        run: |
+          git add data/us/quarterly.json
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Refresh U.S. quarterly lobbying report counts'
             git pull --rebase origin main
             git push origin HEAD:main
           fi

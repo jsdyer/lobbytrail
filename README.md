@@ -1,7 +1,7 @@
 # Lobby Trail
 
 <!-- coolcode:guide -->
-Choose the federal or Toronto registry. In Toronto, search registered firms, compare firm activity in adjacent years and open a subject’s communication timeline. On the transit and zoning pages, select a year in the office-role chart to follow a role count back to dated registry entries. In the federal registry, select an organization, narrow its communication reports by year, institution or subject, and export the matching reports. Select chart bars to apply or remove filters. Copy link keeps your filters and report page. Each report counts once even when several subjects are named; consultant registrations are outside this index.
+Choose Canada, Toronto or U.S. filings. In the U.S. view, select a quarter to compare report counts or the share declaring no activity with a prior quarter or year. In Toronto, search registered firms, compare firm activity in adjacent years and open a subject’s communication timeline. On the transit and zoning pages, select a year in the office-role chart to follow a role count back to dated registry entries. In the federal registry, select an organization, narrow its communication reports by year, institution or subject, and export the matching reports. Select chart bars to apply or remove filters. Copy link keeps your filters and report page. Each federal report counts once even when several subjects are named. This Canadian index excludes consultant registrations.
 <!-- /coolcode:guide -->
 
 [Open Lobby Trail](https://coolcode.ca/lobbytrail/) to explore Canadian federal lobbying communication reports from corporation and organization in-house registrations. Search registry names and aliases, select an organization, and filter its reports by year, federally named institution or recorded subject. Inspect the evidence in the federal registry and export selected reports as CSV.
@@ -100,3 +100,16 @@ The [City of Toronto Lobbyist Registry export](https://open.toronto.ca/dataset/l
 The [Toronto transit office-role chart](https://coolcode.ca/lobbytrail/results/toronto-transit-lobbying/#office-mix) and [zoning chart](https://coolcode.ca/lobbytrail/results/toronto-zoning-lobbying/#office-mix) group dated entries by communication year and the reported public office holder type. Switch between counts and within-year shares. A year’s role table includes one reproducible example per role, selected by latest entry date and then registration ID. Follow it to read matching rows or expand to the full registration. The subject is attached to the registration, so these counts refer to rows on registrations that name the subject. Role tables and counts are rendered from the local shards during the normal Pages build and remain readable without JavaScript.
 
 Run `python3 scripts/toronto.py` to fetch the daily municipal export, or pass `--input /path/to/lobbyactivity.zip`. The standard `python3 scripts/build.py --seed` build includes city search, dated static results and the child sitemap in `dist/`. The Toronto workflow refreshes daily and triggers Pages after a successful capture. The collector requires no key and rejects stale or incomplete exports. The saved results include the data even without JavaScript. Contains information licensed under the [Open Government Licence – Toronto](https://open.toronto.ca/open-data-license/).
+
+
+## U.S. quarterly filings
+
+[Compare quarters](https://coolcode.ca/lobbytrail/us/) under the U.S. Lobbying Disclosure Act. Select a measure and quarter to compare with the previous quarter, the same period a year earlier or the same quarter in 2020. Copy a link to the selection or check the underlying count on LDA.gov. The table, [CSV](https://coolcode.ca/lobbytrail/us/quarterly.csv) and [JSON](https://coolcode.ca/lobbytrail/us/quarterly.json) work without JavaScript.
+
+The daily refresh at 13:47 UTC has a separate U.S. job using the GitHub Actions secret `LDA_API_KEY`. Run just that job with `gh workflow run toronto.yml -f us_only=true`. It reads the [filings API](https://lda.gov/api/v1/filings/) for each filing year and quarter from 2020, leaving the full month after quarter end for reporting. The request uses the smallest page size. We check that the returned record matches the filters, then discard it. Only validated aggregate counts, their source, UTC retrieval date and the notice below go into `data/us/quarterly.json`. An incomplete response leaves the last verified snapshot intact.
+
+The share equals no-activity reports (Q1Y–Q4Y) divided by the sum of those and standard quarterly reports (Q1–Q4). Standard amendments (1A–4A) are counted separately. Terminations and other filing types are outside this series. The numbers count filings by the period they cover. They cannot measure meetings, spending or influence. The Canadian registries use different units and definitions.
+
+The [LDA terms](https://lda.gov/api/tos/) apply. Each snapshot includes the retrieval date and this notice.
+
+> Senate Office of Public Records cannot vouch for the data or analyses derived from these data after the data have been retrieved from LDA.gov.

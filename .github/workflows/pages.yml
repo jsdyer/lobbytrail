@@ -28,11 +28,15 @@ jobs:
           persist-credentials: false
       - uses: actions/configure-pages@v5
       - name: Test refresh and fallback paths
-        run: python3 -m unittest discover -s tests
+        run: |
+          python3 -m unittest discover -s tests
+          node --test tests/quarters.test.mjs
       - name: Build the static application from verified data
         run: |
           python3 scripts/build.py --seed
           test -s dist/index.html
+          test -s dist/us/quarterly.json
+          test -s dist/us/quarterly.csv
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist

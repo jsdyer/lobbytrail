@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>U.S. lobbying reports by quarter | Lobby Trail</title>
+<meta name="description" content="Compare U.S. federal lobbying reports, no-activity filings and amendments by quarter since 2020 using LDA.gov counts. See the change from a year earlier and download the dated figures.">
+<link rel="canonical" href="https://coolcode.ca/lobbytrail/us/">
+<link rel="icon" type="image/svg+xml" href="../contacts.svg"><meta name="theme-color" content="#153c40">
+<link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="./quarterly.css">
+<script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
+</head><body>
+<a class="skip" href="#main">Skip to quarterly figures</a>
+<header><nav class="wrap mast" aria-label="Site"><a href="../">Lobby Trail</a><a href="https://coolcode.ca/#workbench">CoolCode.ca</a><a href="https://lda.gov/filings/public/filing/search/">Official filings ↗</a></nav>
+<div class="hero"><div class="wrap"><h1>U.S. lobbying reports by quarter</h1>
+<p>How many filings report no lobbying activity? Compare that share over time, or follow the counts for three types of federal filings.</p>
+<p class="hero-scope">{{RANGE}} · LDA.gov checked {{CHECKED}} UTC</p></div></div></header>
+<main id="main" class="wrap">
+<div id="no-js"><p>{{RECENT}}</p><p>The table below includes every quarter. Enable JavaScript to explore the chart.</p></div>
+<section id="explorer" hidden aria-labelledby="measure">
+<div class="controls">
+<label>Measure<select id="metric">
+<option value="share">Share declaring no activity</option>
+<option value="reports">Standard reports</option>
+<option value="noActivity">Reports declaring no activity</option>
+<option value="amendments">Standard amendments</option>
+</select></label>
+<label>Compare with<select id="compare"><option value="year">Same quarter last year</option><option value="previous">Previous quarter</option><option value="base">First year, same quarter</option></select></label>
+<button id="recent" type="button">Latest quarter</button></div>
+<div class="feature">
+<section class="readout" aria-label="Selected quarter">
+<div role="status" aria-atomic="true"><p class="period" id="when"></p><strong id="number"></strong><h2 id="measure"></h2>
+<p id="difference"></p><p id="explain"></p></div>
+<div class="actions"><button type="button" id="back">Earlier</button><button type="button" id="forward">Later</button>
+<button type="button" id="share">Copy link</button></div>
+<p id="copied" role="status"></p></section>
+<div class="panel figure">
+<div id="matrix" role="group" aria-label="Select a reporting quarter"></div>
+<p class="muted">Select any quarter. Bars start at zero and use the largest value shown as their full length. A dash marks a quarter outside this release.</p>
+</div></div>
+<div class="panel proof"><h2 id="breakdown"></h2><div id="figures"></div>
+<p id="detail"></p>
+</div>
+</section>
+<section class="method"><h2>What counts as a report?</h2>
+<p>These are U.S. Lobbying Disclosure Act filings grouped by the year and quarter they cover. One report can describe many activities. A filing count cannot tell you how many meetings took place or how much money was spent. Canada’s federal registry counts communication reports under different rules.</p>
+<p>We read the LDA.gov result count for each filing year and type. Standard reports use Q1 to Q4. Reports declaring no activity use Q1Y to Q4Y. Their share is the no-activity count divided by the sum of those two report categories. Registrations, terminations and all amendments are excluded from that calculation.</p>
+<p>Standard amendments use 1A to 4A. Multiple amendments can concern the same report. New filings can revise earlier totals, and recent reports have had less time to be amended. A quarter enters this chart after the full month following its end.</p>
+<details open><summary>Quarterly counts and downloads</summary>
+<div class="actions"><a download href="./quarterly.csv">Download CSV</a><a href="./quarterly.json">Open JSON</a><a href="https://lda.gov/api/redoc/v1/">API documentation</a></div>
+<div class="table-wrap"><table><thead><tr><th scope="col">Quarter</th><th scope="col">Standard reports</th><th scope="col">No activity</th><th scope="col">Standard amendments</th></tr></thead><tbody>{{ROWS}}</tbody></table></div>
+</details>
+</section></main>
+<footer><div class="wrap">Source <a href="https://lda.gov/api/">LDA.gov</a> · Retrieved {{CHECKED}} UTC · <a href="https://lda.gov/api/tos/">Terms of service</a>
+<p>{{NOTICE}}</p><a href="https://github.com/jsdyer/lobbytrail/blob/main/scripts/lda.py">Collection method</a> · <a href="https://coolcode.ca/report/?tool=lobbytrail">Report an issue</a></div></footer>
+<script type="application/json" id="source-data">{{DATA}}</script>
+<script type="module" src="./quarterly.mjs"></script></body></html>

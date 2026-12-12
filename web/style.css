@@ -148,3 +148,9 @@ header { background: #102d33; }
 .hero h1 { max-width: 100%; font-size: clamp(2rem,4vw,3.4rem); line-height: 1.08; letter-spacing: -.035em; }
 .hero p { max-width: 78ch; font-size: 1rem; }
 main { padding-top: 1rem; }
+
+.scopes{display:flex;align-items:stretch;gap:.4rem;padding-top:.8rem}
+.scopes a{display:grid;place-items:center;text-align:center;min-height:44px;border-radius:.3rem .3rem 0 0;background:#1e474c;color:white;font-size:.92rem;font-weight:650;text-decoration:none;padding:.55rem 1.2rem}
+.scopes a:hover,.scopes a:focus-visible{background:#2d5f61;text-decoration:underline}
+.scopes a[aria-current]{background:#ffcf70;color:#193138}
+@media(max-width:520px){.scopes{gap:.24rem}.scopes a{flex:1;padding:.4rem .25rem;font-size:.8rem}.scopes a:first-child{flex:1.4}}

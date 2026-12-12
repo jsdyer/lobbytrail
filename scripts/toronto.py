@@ -113,7 +113,7 @@ def refresh(file=None):
 
 def page(path, title, description, content):
     return f'''<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)} · Lobby Trail</title><meta name="description" content="{escape(description)}"><link rel="canonical" href="{BASE+path}"><link rel="icon" type="image/svg+xml" href="{'../'*path.count('/')}contacts.svg"><link rel="stylesheet" href="{'../'*path.count('/')}style.css">
-<script defer src="/assets/tool-finder.js" referrerpolicy="no-referrer"></script></head><body><header><nav class="wrap mast"><a href="{BASE}">Lobby Trail</a><a href="{BASE}results/">Saved results</a></nav><div class="hero"><div class="wrap"><h1>{escape(title)}</h1><p>{escape(description)}</p></div></div></header><main class="wrap">{content}</main><footer><div class="wrap">Source: <a href="{CATALOG}">City of Toronto Lobbyist Registry</a> · <a href="https://open.toronto.ca/open-data-license/">Open Government Licence – Toronto</a> · <a href="https://coolcode.ca/field-notes/provincial-records-without-false-equivalence/">Comparing public records across jurisdictions</a></div></footer></body></html>'''
+<script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script></head><body><header><nav class="wrap mast"><a href="{BASE}">Lobby Trail</a><a href="{BASE}results/">Saved results</a></nav><div class="hero"><div class="wrap"><h1>{escape(title)}</h1><p>{escape(description)}</p></div></div></header><main class="wrap">{content}</main><footer><div class="wrap">Source: <a href="{CATALOG}">City of Toronto Lobbyist Registry</a> · <a href="https://open.toronto.ca/open-data-license/">Open Government Licence – Toronto</a> · <a href="https://coolcode.ca/field-notes/provincial-records-without-false-equivalence/">Comparing public records across jurisdictions</a></div></footer></body></html>'''
 
 
 def publish(dist=None):
@@ -156,11 +156,14 @@ def publish(dist=None):
     body = body.replace('<!-- coverage -->',f"{len(cases):,} registrations · {index['count']:,} dated entries · Export {index['sourceDate']} · Source checked {index['checked_at'][:10]}")
     (dist/'toronto/index.html').write_text(page(path,'Toronto lobbying activity','Look up a registered firm or subject and read the dates, offices and methods recorded for each communication.',body))
     (dist/'toronto/search.html').unlink(missing_ok=True)
-    paths = ['',path,'results/']+['results/'+slug+'/' for slug,*_ in PAGES]
+    paths = ['',path,'us/','results/']+['results/'+slug+'/' for slug,*_ in PAGES]
     xml = ET.Element('urlset',xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
     for path in paths:
         ET.SubElement(ET.SubElement(xml,'url'),'loc').text=BASE+path
     ET.ElementTree(xml).write(dist/'sitemap.xml',encoding='utf-8',xml_declaration=True)
+    # Assemble the other registry and shared tabs in the same static build as the sitemap.
+    from us_view import publish as publish_us
+    publish_us(dist)
     write(dist/'toronto/status.json', {k:index[k] for k in ('sourceDate','count','checked_at')})
 
 

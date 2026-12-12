@@ -1,7 +1,7 @@
 {
   "id": "lobbytrail",
   "title": "Lobby Trail",
-  "description": "Search Canada’s federal in-house lobbying reports and Toronto’s municipal registrations and communications.",
+  "description": "Search Canadian federal and Toronto lobbying records or compare U.S. quarterly lobbying filings since 2020.",
   "category": "disclosures",
   "tags": [
     "lobbying",
@@ -10,7 +10,10 @@
     "federal",
     "influence",
     "toronto",
-    "municipal"
+    "municipal",
+    "united states",
+    "lda",
+    "quarterly reports"
   ],
   "icon": "messages-square",
   "url": "/lobbytrail/",
@@ -19,8 +22,8 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Federal in-house communication reports and separate City of Toronto subject registrations, registered firms and dated communication entries.",
-    "cadence": "Federal weekly; Toronto daily"
+    "detail": "Canadian federal in-house reports, Toronto registrations and communications, and separate U.S. quarterly counts of standard reports, no-activity reports and amendments.",
+    "cadence": "Canadian federal weekly, Toronto and U.S. daily"
   },
   "result_directory": {
     "path": "results/",

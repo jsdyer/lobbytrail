@@ -156,7 +156,7 @@ def publish(dist=None):
     body = body.replace('<!-- coverage -->',f"{len(cases):,} registrations · {index['count']:,} dated entries · Export {index['sourceDate']} · Source checked {index['checked_at'][:10]}")
     (dist/'toronto/index.html').write_text(page(path,'Toronto lobbying activity','Look up a registered firm or subject and read the dates, offices and methods recorded for each communication.',body))
     (dist/'toronto/search.html').unlink(missing_ok=True)
-    paths = ['',path,'us/','results/']+['results/'+slug+'/' for slug,*_ in PAGES]
+    paths = ['',path,'us/','fara/','results/']+['results/'+slug+'/' for slug,*_ in PAGES]
     xml = ET.Element('urlset',xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
     for path in paths:
         ET.SubElement(ET.SubElement(xml,'url'),'loc').text=BASE+path

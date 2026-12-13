@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Foreign representation in U.S. filings | Lobby Trail</title>
+<meta name="description" content="Trace Canadian and international foreign principal disclosures in the U.S. FARA register since 1942. Compare two locations and open matching exhibits.">
+<link rel="canonical" href="https://coolcode.ca/lobbytrail/fara/">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/svg+xml" href="../contacts.svg"><meta name="theme-color" content="#153c40">
+<link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="./fara.css">
+<script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
+</head><body>
+<a class="skip" href="#main">Skip to comparison</a>
+<header><nav class="wrap mast" aria-label="Site"><a href="../">Lobby Trail</a><a href="https://coolcode.ca/#workbench">CoolCode.ca</a><a href="https://efile.fara.gov/ords/fara/f?p=1235:10">Search DOJ filings ↗</a></nav>
+<div class="hero"><div class="wrap">
+<h1>Foreign representation in the U.S.</h1>
+<p>Compare Canadian and other principals in the U.S. Foreign Agents Registration Act (FARA) register. Open a filing to see who represented them.</p>
+<p class="hero-scope">{{FARA_SCOPE}}</p></div></div></header>
+<main id="main" class="wrap">
+<noscript>Enable JavaScript for the interactive register or use the official links below.</noscript>
+<p id="loading" role="status">Loading the public register…</p>
+<div id="tool" hidden>
+<section class="selects" aria-label="Comparison filters">
+<label>Location represented<select id="a"></select></label>
+<label>Compare with<select id="b"></select></label>
+<label>Count by<select id="event"><option value="start">Registration date</option><option value="end">Termination date</option></select></label>
+<label>From<select id="from"></select></label>
+<label>Through<select id="to"></select></label>
+<label class="search">Principal, registrant or number<input type="search" id="q" maxlength="100" placeholder="e.g. Alberta or #7540"></label>
+</section>
+<div class="actions shortcuts">
+<button id="full">All years</button><button id="last">Last 10 full years</button>
+<button id="alberta">Trace Alberta</button><button id="world">Search all locations</button><button id="reset">Reset</button>
+</div>
+<section class="feature" aria-labelledby="chart-title">
+<div id="readout">
+<h2 id="chart-title"></h2>
+<div id="counts" aria-live="polite"></div>
+<p id="context"></p>
+</div>
+<div class="panel figure">
+<div class="legend" id="legend"></div>
+<div id="chart" role="group" aria-label="Period counts. Choose a period to filter records."></div>
+<p class="muted" id="hint"></p>
+<div class="actions"><button id="zoom" hidden>Show individual years</button><button id="undo" hidden>Clear period</button><button id="download">Annual totals CSV</button><button id="copy">Copy link</button><span id="notice" role="status"></span></div>
+</div></section>
+<p class="scope-note">One row pairs a foreign principal, the party represented, with a registrant. A principal can appear more than once. Location is the label on the U.S. filing. Registration alone implies no wrongdoing. It cannot establish a policy outcome.</p>
+<section class="panel ledger">
+<div class="ledger-head"><h2 id="summary" tabindex="-1"></h2><a href="#sources">How to read a record</a></div>
+<p id="detail"></p>
+<div id="records"></div>
+<nav class="pagination" aria-label="Record pages"><button id="prev">Previous</button><span id="page"></span><button id="next">Next</button></nav>
+</section>
+</div>
+<details id="sources" class="panel"><summary>Sources, matching and coverage</summary>
+<p>The U.S. Department of Justice publishes foreign principal registrations separately from U.S. Lobbying Disclosure Act reports and Canada’s lobbying registries. Compare rows within this register. Different disclosure rules, historical labels and changes in coverage limit comparisons across time.</p>
+<p>Both dates belong to the principal entry. We count registration and termination dates independently. A blank end date cannot establish current activity. Some terminations precede registration, so we show the reported dates and flag the order. We do not estimate active relationships or merge similar names. A zero means no matching rows in this edition.</p>
+<p>An Exhibit AB link requires one matching record and one DOJ document with the same registration number, principal, location and date. Earlier records often lack an exact document match. The document index for a number may also cover other principals. Use <a href="https://efile.fara.gov/ords/fara/f?p=1235:10">Search Filings</a> to check the number and read amendments.</p>
+<p>Search runs in your browser. The link includes your search in its fragment. Annual CSV files exclude names and search text. Following a filing link opens DOJ’s website.</p>
+<p><a href="https://efile.fara.gov/ords/fara/fara_ws/r/api/bulkdata">DOJ bulk files</a> · <a href="https://www.justice.gov/nsd-fara/frequently-asked-questions">FARA questions</a> · <a href="./records.json">Data and file checksums</a> · <a href="https://github.com/jsdyer/lobbytrail/blob/main/scripts/fara.py">Collection method</a></p>
+</details>
+</main>
+<footer><div class="wrap">Source · U.S. Department of Justice, FARA Unit. Independent explorer. <a href="https://coolcode.ca/report/?tool=lobbytrail">Report an issue</a></div></footer>
+<script type="module" src="./app.mjs"></script></body></html>

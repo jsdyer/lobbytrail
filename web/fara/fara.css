@@ -1,0 +1,78 @@
+.selects {display:grid;grid-template-columns:1.3fr 1.3fr 1.2fr .67fr .67fr 1.75fr;gap:.55rem;align-items:end}
+.selects label {font:600 .84rem/1.25 system-ui,sans-serif;color:var(--ink)}
+.selects select,.selects input {padding:.55rem .4rem;height:44px;color:var(--ink);text-overflow:ellipsis}
+.shortcuts {margin:.7rem 0 1.05rem}
+.shortcuts button {border-radius:2rem}
+.shortcuts #reset {margin-left:auto}
+.feature {display:grid;grid-template-columns:17rem minmax(0,1fr)}
+#readout {background:#134750;color:#fff;padding:1.15rem;display:flex;flex-direction:column;justify-content:center}
+#readout h2 {font-size:1.12rem;margin:0 0 .5rem}
+.total {display:grid;gap:.2rem;overflow-wrap:anywhere;padding:.65rem 0}
+.total+.total {border-top:1px solid #42717a}
+.total strong {font-size:2.45rem;line-height:1.1;letter-spacing:-.04em;color:#94eaff}
+.total.b strong {color:#ffd087}
+.total span {font-weight:650}
+.total small,#context {color:#d0e3e7;font:400 .84rem/1.4 system-ui,sans-serif}
+#context {margin:.4rem 0 0}
+.figure {min-width:0;border-top-color:#134750}
+.legend {display:flex;gap:.4rem 1rem;flex-wrap:wrap;font-weight:650;font-size:.9rem}
+.key::before {content:'';display:inline-block;width:.8rem;height:.8rem;border-radius:2px;margin-right:.4rem}
+.key.a::before,.bar.a {background:#087787}
+.key.b::before,.bar.b {background:#ba5d16}
+#chart {display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:.12rem;margin:1rem 0 .5rem}
+#chart button {display:flex;flex-direction:column;align-items:center;border:0;background:transparent;padding:0;min-width:0;color:var(--ink);font-family:system-ui,sans-serif}
+#chart button:hover,#chart button[aria-pressed=true] {background:#e6f1f3}
+#chart button[aria-pressed=true] .tick {background:var(--signal)}
+.pair {display:flex;align-items:flex-end;justify-content:center;gap:3%;height:11rem;width:100%;padding:1.6rem 0 0;border-bottom:1px solid #598b90;background:repeating-linear-gradient(0deg,#b5ccce66 0 1px,transparent 1px 2.35rem)}
+.bar {width:41%;max-width:3rem;border-radius:.22rem .22rem 0 0;position:relative}
+.value {font-size:.8rem;position:absolute;bottom:calc(100% + .24rem);left:50%;transform:translateX(-50%)}
+.tick {white-space:pre-line;width:100%;padding:.4rem 0;font-size:clamp(.67rem,1.2vw,.86rem);line-height:1.2}
+#hint {min-height:2.4em;margin:.4rem 0}
+.scope-note,.ledger p,#sources p {font-size:.94rem;line-height:1.5;max-width:96ch;color:var(--muted)}
+.ledger-head {display:flex;flex-wrap:wrap;gap:.5rem;justify-content:space-between;align-items:baseline}
+.ledger-head h2 {margin:0;font-size:1.35rem}
+article {display:grid;grid-template-columns:1.25fr 1.2fr .7fr 1fr;align-items:start;gap:1rem;border-top:1px solid var(--line);padding:1rem 0;font-size:.97rem;overflow-wrap:anywhere;line-height:1.35}
+article>div {display:grid;justify-items:start;gap:.3rem;min-width:0}
+article small {font-size:.81rem;color:var(--muted)}
+article .flag {color:#844310;font-size:.8rem}
+article a {font-size:.9rem;display:inline-block;padding:.32rem 0}
+#sources summary {font-size:1rem}
+#notice {font-size:.85rem}
+@media(max-width:1040px) {
+ .selects {grid-template-columns:repeat(3,minmax(0,1fr))}
+ .feature {grid-template-columns:14rem minmax(0,1fr)}
+ .compact .value {display:none}
+}
+@media(max-width:760px) {
+ .feature {grid-template-columns:1fr}
+ #readout {padding:.9rem}
+ #counts {display:grid;grid-template-columns:repeat(auto-fit,minmax(45%,1fr));gap:.7rem}
+ .total+.total {border-top:none}
+ .total {padding:0}
+ .total strong {font-size:1.9rem}
+ .selects {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .selects .search,.selects label:nth-child(3){grid-column:1/-1}
+ article {grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
+ .legend {font-size:.8rem}
+ #chart .value {display:none}
+ #chart.compact .tick {writing-mode:vertical-rl;transform:rotate(180deg);width:auto;padding:.4rem .05rem;font-size:.75rem;line-height:1.05}
+ #chart.compact .tick {white-space:nowrap}
+ .shortcuts {gap:.4rem}
+ .shortcuts #reset {margin:0}
+ .pair {height:8.7rem}
+}
+@media(max-width:400px) {
+ .selects label{font-size:.78rem}
+ .compact .tick {letter-spacing:-.03em}
+ .figure {padding:.65rem}
+}
+
+.hero .hero-scope {max-width:100%}
+@media(max-width:540px){
+ .hero {padding-block:.9rem}
+ .hero h1 {font-size:1.68rem}
+ .hero p {font-size:.92rem;line-height:1.35}
+ .hero .hero-scope {font-size:.74rem}
+ .selects {gap:.45rem}
+ .selects label {gap:.16rem}
+}

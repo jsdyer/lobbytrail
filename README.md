@@ -1,7 +1,7 @@
 # Lobby Trail
 
 <!-- coolcode:guide -->
-Choose Canada, Toronto or U.S. filings. In the U.S. view, select a quarter to compare report counts or the share declaring no activity with a prior quarter or year. In Toronto, search registered firms, compare firm activity in adjacent years and open a subject’s communication timeline. On the transit and zoning pages, select a year in the office-role chart to follow a role count back to dated registry entries. In the federal registry, select an organization, narrow its communication reports by year, institution or subject, and export the matching reports. Select chart bars to apply or remove filters. Copy link keeps your filters and report page. Each federal report counts once even when several subjects are named. This Canadian index excludes consultant registrations.
+Start with the federal Canadian registry or choose Toronto, U.S. filings or U.S. foreign representation. The foreign representation view compares two locations by registration or termination date. Select a period to inspect the matching records and open a DOJ exhibit where available. In the U.S. view, select a quarter to compare report counts or the share declaring no activity with a prior quarter or year. In Toronto, search registered firms, compare firm activity in adjacent years and open a subject’s communication timeline. On the transit and zoning pages, select a year in the office-role chart to follow a role count back to dated registry entries. In the federal registry, select an organization, narrow its communication reports by year, institution or subject, and export the matching reports. Select chart bars to apply or remove filters. Copy link keeps your filters and report page. Each federal report counts once even when several subjects are named. This Canadian index excludes consultant registrations.
 <!-- /coolcode:guide -->
 
 [Open Lobby Trail](https://coolcode.ca/lobbytrail/) to explore Canadian federal lobbying communication reports from corporation and organization in-house registrations. Search registry names and aliases, select an organization, and filter its reports by year, federally named institution or recorded subject. Inspect the evidence in the federal registry and export selected reports as CSV.
@@ -113,3 +113,24 @@ The share equals no-activity reports (Q1Y–Q4Y) divided by the sum of those and
 The [LDA terms](https://lda.gov/api/tos/) apply. Each snapshot includes the retrieval date and this notice.
 
 > Senate Office of Public Records cannot vouch for the data or analyses derived from these data after the data have been retrieved from LDA.gov.
+
+## U.S. foreign representation
+
+[Compare Canada and Mexico](https://coolcode.ca/lobbytrail/fara/#a=CANADA&b=MEXICO&from=2016&to=2025&event=start) or [trace Alberta across the archive](https://coolcode.ca/lobbytrail/fara/#a=CANADA&b=&from=1942&to=2026&event=start&q=Alberta). The December 12, 2026 edition contains 61 Canada rows and 32 Mexico rows with a principal registration date in 2016–2025. The comparison starts with the ten full calendar years preceding the file year. Select a bar for its records and zoom into grouped years. Change the range, location or date field, look up a word in either party’s name, or follow a registration number across every location. Choosing **All years** includes the latest partial year. The CSV gives matching annual counts across the chosen range, independent of the selected bar.
+
+The U.S. Department of Justice [FARA bulk repository](https://efile.fara.gov/ords/fara/fara_ws/r/api/bulkdata) provides the [foreign principal records](https://efile.fara.gov/bulk/zip/FARA_All_ForeignPrincipals.xml.zip) and [document metadata](https://efile.fara.gov/bulk/zip/FARA_All_RegistrantDocs.xml.zip). These public ZIPs need no key. The December 12 files contain 17,811 principal rows including 821 with the Canada label. We preserve repeated source rows and historical location labels without country recoding. The dates come from FP_registration_date and FP_termination_date. An earlier termination can appear beside a later registration. The chart counts each date separately without inferring activity, duration, influence, compliance or an absence of representation. Records from this U.S. regime do not share counting rules with LDA reports or Canadian communications.
+
+We show only reported party labels, the public registration number, location, dates and an optional DOJ PDF link. Labels can include names of individuals. Addresses, contact fields, short forms and document contents stay out of the index. Exhibit AB links require a unique principal row and single matching URL in the document list for the same registration number, principal name, location and registration date equal to the stamped date. The collector checks the URL host, type, number and date. This matched 4,780 rows in that edition. Other rows still link to the [DOJ document index by number](https://efile.fara.gov/api/v1/RegDocs/json/7540). Check later filings for changes. Searches are local. Shared links contain the search in their fragment. Only following an official link opens a DOJ request.
+
+### Refresh and verify
+
+The [FARA workflow](https://github.com/jsdyer/lobbytrail/actions/workflows/fara.yml) checks daily at 14:17 UTC. It publishes only validated, same-day source editions to the repository. Regressions and incomplete releases leave the last verified snapshot in place. The existing Pages workflow builds from that snapshot after success. The dates and ZIP hashes are in [records.json](https://coolcode.ca/lobbytrail/fara/records.json). Older captures remain in Git history. Rebuild with Python’s standard library.
+
+```sh
+python3 scripts/fara.py
+python3 -m unittest discover -s tests
+node --test tests/*.test.mjs
+python3 scripts/build.py --seed
+```
+
+For offline reproduction, use `python3 scripts/fara.py --folder PATH` with the two original, unmodified XML ZIP files named as linked above. To add a different comparison, choose locations and dates from the loaded menu and copy the resulting link. Add regression cases in `tests/fara.test.mjs` and `tests/test_fara.py` when extending the schema or matching rules.

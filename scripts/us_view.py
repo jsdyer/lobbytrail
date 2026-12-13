@@ -4,6 +4,7 @@ from html import escape
 import json
 
 import lda
+import fara
 
 
 def period(row):
@@ -11,6 +12,7 @@ def period(row):
 
 
 def publish(dist):
+    fara.publish(dist)
     snapshot = json.loads(lda.OUTPUT.read_text())
     lda.validate(snapshot)
     rows = snapshot["quarters"]
@@ -49,7 +51,7 @@ def publish(dist):
         target = "toronto" if current == "results" else current
         base = "../" * len(rel.parts) or "./"
         nav = '<nav class="wrap scopes" aria-label="Lobbying registries">'
-        for key, text in [("", "Canada · Federal"), ("toronto", "Toronto"), ("us", "U.S. filings")]:
+        for key, text in [("", "Canada · Federal"), ("toronto", "Toronto"), ("us", "U.S. filings"), ("fara", "U.S. foreign representation")]:
             link = base + (key + "/" if key else "")
             active = ' aria-current="page"' if key == target else ''
             nav += f'<a href="{link}"{active}>{text}</a>'

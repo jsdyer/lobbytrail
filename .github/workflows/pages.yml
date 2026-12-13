@@ -5,7 +5,7 @@ on:
     branches: [main]
   workflow_dispatch:
   workflow_run:
-    workflows: ['Refresh federal lobbying data', 'Refresh Toronto lobbying data']
+    workflows: ['Refresh federal lobbying data', 'Refresh Toronto lobbying data', 'Refresh U.S. foreign principal records']
     branches: [main]
     types: [completed]
 
@@ -30,13 +30,14 @@ jobs:
       - name: Test refresh and fallback paths
         run: |
           python3 -m unittest discover -s tests
-          node --test tests/quarters.test.mjs
+          node --test tests/*.test.mjs
       - name: Build the static application from verified data
         run: |
           python3 scripts/build.py --seed
           test -s dist/index.html
           test -s dist/us/quarterly.json
           test -s dist/us/quarterly.csv
+          test -s dist/fara/records.json
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist

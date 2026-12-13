@@ -154,3 +154,8 @@ main { padding-top: 1rem; }
 .scopes a:hover,.scopes a:focus-visible{background:#2d5f61;text-decoration:underline}
 .scopes a[aria-current]{background:#ffcf70;color:#193138}
 @media(max-width:520px){.scopes{gap:.24rem}.scopes a{flex:1;padding:.4rem .25rem;font-size:.8rem}.scopes a:first-child{flex:1.4}}
+
+@media(max-width:760px){
+  .scopes {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .scopes a {font-size:.85rem;padding:.45rem .3rem;border-radius:.3rem}
+}

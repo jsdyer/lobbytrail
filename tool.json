@@ -1,7 +1,7 @@
 {
   "id": "lobbytrail",
   "title": "Lobby Trail",
-  "description": "Search Canadian federal and Toronto lobbying records or compare U.S. quarterly lobbying filings since 2020.",
+  "description": "Search Canadian federal and Toronto lobbying records, compare U.S. quarterly filings and trace foreign representation in the U.S. since 1942.",
   "category": "disclosures",
   "tags": [
     "lobbying",
@@ -13,7 +13,10 @@
     "municipal",
     "united states",
     "lda",
-    "quarterly reports"
+    "quarterly reports",
+    "fara",
+    "foreign representation",
+    "foreign principals"
   ],
   "icon": "messages-square",
   "url": "/lobbytrail/",
@@ -22,8 +25,8 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Canadian federal in-house reports, Toronto registrations and communications, and separate U.S. quarterly counts of standard reports, no-activity reports and amendments.",
-    "cadence": "Canadian federal weekly, Toronto and U.S. daily"
+    "detail": "Federal in-house reports and Toronto communications in Canada. Separate U.S. views show quarterly lobbying counts and FARA foreign principal disclosures with matching Exhibit AB links.",
+    "cadence": "Canadian federal weekly, Toronto, U.S. quarterly filings and FARA daily"
   },
   "result_directory": {
     "path": "results/",

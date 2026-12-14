@@ -1,7 +1,7 @@
 {
   "source": "https://lda.gov/api/v1/filings/",
   "notice": "Senate Office of Public Records cannot vouch for the data or analyses derived from these data after the data have been retrieved from LDA.gov.",
-  "checked": "2026-12-13T15:53:39Z",
+  "checked": "2026-12-14T04:38:51Z",
   "quarters": [
     {
       "year": 2020,
@@ -188,8 +188,8 @@
     {
       "year": 2026,
       "quarter": 3,
-      "reports": 21905,
-      "noActivity": 2638,
+      "reports": 21906,
+      "noActivity": 2639,
       "amendments": 380
     }
   ]

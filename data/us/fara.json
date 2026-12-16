@@ -1,4 +1,4 @@
-{"files":[{"source":"https://efile.fara.gov/bulk/zip/FARA_All_ForeignPrincipals.xml.zip","edition":"2026-12-15","sha256":"8f8f1daee0b593e7203ab96c80d4fba94ab13cc56d94553df02e03f9214dfc73"},{"source":"https://efile.fara.gov/bulk/zip/FARA_All_RegistrantDocs.xml.zip","edition":"2026-12-15","sha256":"bce0e6b43deb14268222b83b8ed515336c431afd20723facd9817528c201d4e9"}],"count":17812,"rows":[
+{"files":[{"source":"https://efile.fara.gov/bulk/zip/FARA_All_ForeignPrincipals.xml.zip","edition":"2026-12-16","sha256":"be64aaa6fe703af23058f516b8cb66f7c3ea16064112ded0c0983ee4a4bf8053"},{"source":"https://efile.fara.gov/bulk/zip/FARA_All_RegistrantDocs.xml.zip","edition":"2026-12-16","sha256":"1368a6fc0654f3d17b566c580d761ecf52759498a7ba0b5b35b276667c2a4a15"}],"count":17813,"rows":[
 ["AFGHANISTAN","1953-10-06","1953-10-06","718","Afghanistan","Schaler, Butler & Associates",""],
 ["AFGHANISTAN","1960-03-15","1960-03-15","1080","Afghanistan Embassy","Convention Consultants - Helen Spiess Morgan",""],
 ["AFGHANISTAN","1961-03-01","1963-12-31","1430","Government of Afghanistan, Post Office","Fatoullah & Lazar, Inc.",""],
@@ -15085,6 +15085,7 @@
 ["SOUTH AFRICA","2023-04-16","2023-04-30","7258","Republic of South Africa","BMW Government Relations LLC","7258-Exhibit-AB-20230416-1.pdf"],
 ["SOUTH AFRICA","2023-04-24","","7262","Brave Group","PM Group, LLC","7262-Exhibit-AB-20230424-1.pdf"],
 ["SOUTH AFRICA","2023-11-09","2025-03-31","5788","Democratic Alliance","KRL International, LLC","5788-Exhibit-AB-20231109-35.pdf"],
+["SOUTH AFRICA","2026-12-15","","3718","Business Leadership South Africa","Holland & Knight","3718-Exhibit-AB-20261215-1.pdf"],
 ["SOUTH MOLUCCAS REPUBLIC OF","1951-07-25","1951-07-25","680","Government of the Republic of South Moluccas","South Moluccan Information Center, Republic of S. Moluccas",""],
 ["SOUTH MOLUCCAS REPUBLIC OF","1955-12-01","1956-06-01","922","Republic of South Moluccas","Mokotoff, Milton M.",""],
 ["SOUTH MOLUCCAS REPUBLIC OF","1975-04-09","1990-12-31","2575","People of the Republic of South Moluccas","Office of the Republic of South Moluccas",""],

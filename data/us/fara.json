@@ -1,4 +1,4 @@
-{"files":[{"source":"https://efile.fara.gov/bulk/zip/FARA_All_ForeignPrincipals.xml.zip","edition":"2026-12-17","sha256":"a400fcd00d795f21543d19b386500e5003471178bf2e1fb8a258e85abde3b4ae"},{"source":"https://efile.fara.gov/bulk/zip/FARA_All_RegistrantDocs.xml.zip","edition":"2026-12-17","sha256":"8e5d3784b2a345edbb5a237a5a168ebb647e642c198e60b79091605f7579110e"}],"count":17818,"rows":[
+{"files":[{"source":"https://efile.fara.gov/bulk/zip/FARA_All_ForeignPrincipals.xml.zip","edition":"2026-12-18","sha256":"912dd36da3bc1669863d5a296a3cfee4c2df73dbb7f6faf55f5351d0fb6e848d"},{"source":"https://efile.fara.gov/bulk/zip/FARA_All_RegistrantDocs.xml.zip","edition":"2026-12-18","sha256":"849548538dc2f1c7fb156a7bc3e84af230511b44df30c5c609d61a9b7e941259"}],"count":17821,"rows":[
 ["AFGHANISTAN","1953-10-06","1953-10-06","718","Afghanistan","Schaler, Butler & Associates",""],
 ["AFGHANISTAN","1960-03-15","1960-03-15","1080","Afghanistan Embassy","Convention Consultants - Helen Spiess Morgan",""],
 ["AFGHANISTAN","1961-03-01","1963-12-31","1430","Government of Afghanistan, Post Office","Fatoullah & Lazar, Inc.",""],
@@ -14647,6 +14647,7 @@
 ["SAUDI ARABIA","2026-08-15","","7528","Ministry of Investment of the Kingdom of Saudi Arabia","Richard Attias & Associates LLC","7528-Exhibit-AB-20260815-1.pdf"],
 ["SAUDI ARABIA","2026-09-24","","6797","CEER National Automotive Company","Ogilvy Group LLC","6797-Exhibit-AB-20260924-5.pdf"],
 ["SAUDI ARABIA","2026-10-16","","6200","Dr. Abdulelah Bin Khaled Allam","Dickens & Madson Canada Inc.","6200-Exhibit-AB-20261016-1.pdf"],
+["SAUDI ARABIA","2026-12-10","","6391","HRH Ambassador Princess Reema (Ambassador to the USA)","McKeon Group, Inc.","6391-Exhibit-AB-20261210-1.pdf"],
 ["SCOTLAND","1942-07-27","1942-07-27","66","Anchor Line, Ltd.","Anchor Line, Ltd.",""],
 ["SCOTLAND","1960-12-06","1961-06-06","1413","Northern League","Crockford, Peter James",""],
 ["SCOTLAND","1960-12-06","1961-06-06","1413","Northern World","Crockford, Peter James",""],
@@ -16926,7 +16927,7 @@
 ["UNITED ARAB EMIRATES","2025-10-07","2026-06-30","3634","Outlook Energy Investments LLC","Daniel J. Edelman, Inc.","3634-Exhibit-AB-20251007-175.pdf"],
 ["UNITED ARAB EMIRATES","2025-12-01","","6388","UAE Ministry of Investment","theGroup DC, LLC","6388-Exhibit-AB-20251201-16.pdf"],
 ["UNITED ARAB EMIRATES","2025-12-05","","7423","Emirates Global Aluminium","Miller Strategies, LLC","7423-Exhibit-AB-20251205-2.pdf"],
-["UNITED ARAB EMIRATES","2026-02-20","","6401","Dubai Aluimnium PDSC","Cornerstone Government Affairs",""],
+["UNITED ARAB EMIRATES","2026-02-20","2026-11-30","6401","Dubai Aluimnium PDSC","Cornerstone Government Affairs",""],
 ["UNITED ARAB EMIRATES","2026-04-17","","6212","Government of Ras Al Khaimah","Finn Partners, Inc.","6212-Exhibit-AB-20260417-79.pdf"],
 ["UNITED ARAB EMIRATES","2026-06-15","","7737","Embassy of the United Arab Emirates, on behalf of Akin, Gump, Strauss, Hauer & Feld, LLP","John Gilliland PLLC","7737-Exhibit-AB-20260615-2.pdf"],
 ["UNITED ARAB EMIRATES","2026-08-12","","7759","Government of Ras Al Khaimah","JP Resolutions Consulting LLC","7759-Exhibit-AB-20260812-1.pdf"],
@@ -16937,6 +16938,7 @@
 ["UNITED ARAB EMIRATES","2026-11-16","","3492","XRG P.J.S.C.","Akin, Gump, Strauss, Hauer & Feld, LLP","3492-Exhibit-AB-20261116-2.pdf"],
 ["UNITED ARAB EMIRATES","2026-11-25","","6162","Abu Dhabi Investment Office (ADIO)","KARV Communications, Inc.","6162-Exhibit-AB-20261125-3.pdf"],
 ["UNITED ARAB EMIRATES","2026-11-25","","6698","UAE Ministry of Foreign Affairs","Teneo Strategy LLC","6698-Exhibit-AB-20261125-2.pdf"],
+["UNITED ARAB EMIRATES","2026-12-09","","6401","Aluminum Oklahoma LLC","Cornerstone Government Affairs","6401-Exhibit-AB-20261209-3.pdf"],
 ["UNITED KINGDOM","1967-02-10","1970-06-30","1408","Irish Tourist Board","J. Sutherland Gould Associates",""],
 ["UNITED KINGDOM","1967-11-01","1981-06-02","2062","Development Corporation for Wales","British-American Chamber of Commerce",""],
 ["UNITED KINGDOM","1970-02-17","1972-03-31","2072","Cocoa, Chocolate & Confectionery Alliance of Great Britian","Daniels, Houlihan & Palmeter",""],
@@ -17398,6 +17400,7 @@
 ["UZBEKISTAN","2026-08-14","","6162","The American-Uzbek Business and Investment Council","KARV Communications, Inc.","6162-Exhibit-AB-20260814-1.pdf"],
 ["UZBEKISTAN","2026-11-23","","7805","The Government of the Republic of Uzbekistan","Narrative LLC",""],
 ["UZBEKISTAN","2026-12-08","","7107","Embassy of the Republic of Uzbekistan","PLUS Communications, LLC","7107-Exhibit-AB-20261208-7.pdf"],
+["UZBEKISTAN","2026-12-11","","7707","Embassy of the Republic of Uzbekistan to the United","Forward Global US, Inc.","7707-Exhibit-AB-20261211-2.pdf"],
 ["UZBEKISTAN","2026-12-15","","7632","Uktam Nasulloyevich Hasanov","OmniStrat Group LLC","7632-Exhibit-AB-20261215-3.pdf"],
 ["VANUATU","1981-08-05","1993-10-12","3264","Republic of Vanuatu","Office of the Deputy Commissioner of Maritime Affairs, R.V.",""],
 ["VANUATU","1988-06-09","1989-05-25","4153","Commissioner of Maritime Affairs","Hanson, Michael E.",""],

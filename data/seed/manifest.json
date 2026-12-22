@@ -1,18 +1,18 @@
 {
-  "sha256": "38f0635283eb0d55266b75969ff3a1c192a3147b5e075f44a1be63bbb7e5738a",
-  "sourceDate": "2026-12-14",
-  "sourceSha256": "41f4d3a5228404aca4b766cfa2551787db152ad6379f0ecda371f715244d3021",
-  "checkedAt": "2026-12-21T02:32:48+00:00",
+  "sha256": "37af61fcfc63c2ab6aca58a7326fefa05434e45c7f7fb73924c72e5c5be7dee1",
+  "sourceDate": "2026-12-21",
+  "sourceSha256": "fd92492e03d704a2c67201196d82fdf4896c52b47e936ebba54a5854fd2efe66",
+  "checkedAt": "2026-12-22T17:26:07+00:00",
   "sourceReceipt": {
     "schema": 1,
     "sourceUrl": "https://lobbycanada.gc.ca/media/mqbbmaqk/communications_ocl_cal.zip",
-    "sourceSha256": "41f4d3a5228404aca4b766cfa2551787db152ad6379f0ecda371f715244d3021",
-    "sourceDate": "2026-12-14",
-    "checkedAt": "2026-12-21T02:32:48+00:00",
-    "seedSha256": "38f0635283eb0d55266b75969ff3a1c192a3147b5e075f44a1be63bbb7e5738a",
-    "reports": 271569,
-    "organizations": 2357,
-    "sourceBytes": 25793515,
-    "method": "independent-https"
+    "sourceSha256": "fd92492e03d704a2c67201196d82fdf4896c52b47e936ebba54a5854fd2efe66",
+    "sourceDate": "2026-12-21",
+    "checkedAt": "2026-12-22T17:26:07+00:00",
+    "seedSha256": "37af61fcfc63c2ab6aca58a7326fefa05434e45c7f7fb73924c72e5c5be7dee1",
+    "reports": 274135,
+    "organizations": 2382,
+    "sourceBytes": 26215402,
+    "method": "github-actions-https"
   }
 }

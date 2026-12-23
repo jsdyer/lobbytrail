@@ -1,4 +1,4 @@
-{"files":[{"source":"https://efile.fara.gov/bulk/zip/FARA_All_ForeignPrincipals.xml.zip","edition":"2026-12-21","sha256":"d70bc1f82b6c24e6883b912e8afe27ab9773615496aa21e08bf49d0188d142f0"},{"source":"https://efile.fara.gov/bulk/zip/FARA_All_RegistrantDocs.xml.zip","edition":"2026-12-21","sha256":"ded100c0ac6fdb708bae216a9b906acd08a68a18346e1c6c95538a1bd388c26d"}],"count":17822,"rows":[
+{"files":[{"source":"https://efile.fara.gov/bulk/zip/FARA_All_ForeignPrincipals.xml.zip","edition":"2026-12-23","sha256":"122cf24559d64f6ada88cd7c4e8e0923b0852793803d40695f95483485a5d615"},{"source":"https://efile.fara.gov/bulk/zip/FARA_All_RegistrantDocs.xml.zip","edition":"2026-12-23","sha256":"ef1fa90c7f300509ea04095f076493fde94331c46b8dda5b0ee13f574bbb8a5c"}],"count":17822,"rows":[
 ["AFGHANISTAN","1953-10-06","1953-10-06","718","Afghanistan","Schaler, Butler & Associates",""],
 ["AFGHANISTAN","1960-03-15","1960-03-15","1080","Afghanistan Embassy","Convention Consultants - Helen Spiess Morgan",""],
 ["AFGHANISTAN","1961-03-01","1963-12-31","1430","Government of Afghanistan, Post Office","Fatoullah & Lazar, Inc.",""],
@@ -13058,7 +13058,7 @@
 ["PAKISTAN","2025-05-15","","7534","Greystone Investment and Management LLC","Checkmate Government Relations LLC","7534-Exhibit-AB-20250515-6.pdf"],
 ["PAKISTAN","2025-06-03","2026-01-30","5483","Embassy of Pakistan in Washington, DC","QORVIS LLC","5483-Exhibit-AB-20250603-100.pdf"],
 ["PAKISTAN","2025-10-10","","7660","The Embassy of the Republic of Pakistan to the United States/This Islamic Republic of Pakistan","Ervin Graves Strategy Group LLC","7660-Exhibit-AB-20251010-1.pdf"],
-["PAKISTAN","2026-07-24","","7753","Institute of Regional Studies, Islamabad","Watkins, Laurie Anne","7753-Exhibit-AB-20260724-1.pdf"],
+["PAKISTAN","2026-07-24","2026-12-15","7753","Institute of Regional Studies, Islamabad","Watkins, Laurie Anne","7753-Exhibit-AB-20260724-1.pdf"],
 ["PALAU","1994-10-31","1996-03-10","3274","Republic of Palau","Powell, Goldstein, Frazer & Murphy, L.L.P.",""],
 ["PALAU","1995-01-05","1995-01-08","4985","Republic of Palau, Office of President","Stuart Pearlman & Company, Inc.",""],
 ["PALAU","1995-10-13","1996-08-05","3712","Republic of Palau","DLA Piper US LLP",""],

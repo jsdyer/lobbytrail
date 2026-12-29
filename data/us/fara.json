@@ -1,4 +1,4 @@
-{"files":[{"source":"https://efile.fara.gov/bulk/zip/FARA_All_ForeignPrincipals.xml.zip","edition":"2026-12-28","sha256":"5d717f4bc923c1f568532db5f2378c51c655b7217c796f5be45ac075eb487271"},{"source":"https://efile.fara.gov/bulk/zip/FARA_All_RegistrantDocs.xml.zip","edition":"2026-12-28","sha256":"b92d4c3768119d7f01f02ad2ae4303fc6e536b2d8c6deefc95f70aed788e2e17"}],"count":17822,"rows":[
+{"files":[{"source":"https://efile.fara.gov/bulk/zip/FARA_All_ForeignPrincipals.xml.zip","edition":"2026-12-29","sha256":"1e13459bf810cf5a4fb695f3158499770ed768c4017561f2d58ab143d1ed6f0a"},{"source":"https://efile.fara.gov/bulk/zip/FARA_All_RegistrantDocs.xml.zip","edition":"2026-12-29","sha256":"65444f6a79031cf59e8368c718eb142966393f7cc107733febf74824f5faaf96"}],"count":17822,"rows":[
 ["AFGHANISTAN","1953-10-06","1953-10-06","718","Afghanistan","Schaler, Butler & Associates",""],
 ["AFGHANISTAN","1960-03-15","1960-03-15","1080","Afghanistan Embassy","Convention Consultants - Helen Spiess Morgan",""],
 ["AFGHANISTAN","1961-03-01","1963-12-31","1430","Government of Afghanistan, Post Office","Fatoullah & Lazar, Inc.",""],
@@ -16674,7 +16674,7 @@
 ["UKRAINE","2019-10-02","2019-06-06","6732","Volodymyr Zelensky","Cohen, Marcus","6732-Exhibit-AB-20191002-1.pdf"],
 ["UKRAINE","2019-11-14","2026-01-20","6750","Volodymyr Zelensky","Mac, Andrew","6750-Exhibit-AB-20191114-2.pdf"],
 ["UKRAINE","2019-12-03","2019-07-31","6762","Sokolov, Michael","ITBC LLC","6762-Exhibit-AB-20191203-1.pdf"],
-["UKRAINE","2020-01-05","","6491","All-Ukrainian Industry Association \"Federation of Employers of the Oil and Gas Industry\"","Yorktown Solutions, LLC","6491-Exhibit-AB-20200105-14.pdf"],
+["UKRAINE","2020-01-05","2026-08-31","6491","All-Ukrainian Industry Association \"Federation of Employers of the Oil and Gas Industry\"","Yorktown Solutions, LLC","6491-Exhibit-AB-20200105-14.pdf"],
 ["UKRAINE","2020-01-21","2020-03-15","6709","Institute for Democracy and Development","Zeppelin Communications",""],
 ["UKRAINE","2020-04-08","2020-07-31","6812","Mr. Andrii Derkach","Global Management Association, Corp","6812-Exhibit-AB-20200408-1.pdf"],
 ["UKRAINE","2020-08-11","2021-05-18","6855","Ihor Petrashko","Chopivsky, Alexandra Natalya","6855-Exhibit-AB-20200811-1.pdf"],

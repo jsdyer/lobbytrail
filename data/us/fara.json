@@ -1,4 +1,4 @@
-{"files":[{"source":"https://efile.fara.gov/bulk/zip/FARA_All_ForeignPrincipals.xml.zip","edition":"2026-12-29","sha256":"1e13459bf810cf5a4fb695f3158499770ed768c4017561f2d58ab143d1ed6f0a"},{"source":"https://efile.fara.gov/bulk/zip/FARA_All_RegistrantDocs.xml.zip","edition":"2026-12-29","sha256":"65444f6a79031cf59e8368c718eb142966393f7cc107733febf74824f5faaf96"}],"count":17822,"rows":[
+{"files":[{"source":"https://efile.fara.gov/bulk/zip/FARA_All_ForeignPrincipals.xml.zip","edition":"2026-12-30","sha256":"1a92e63d14f54ec9e0e3c3c538c00e94e55af6345f1a342f612022766e32ecaf"},{"source":"https://efile.fara.gov/bulk/zip/FARA_All_RegistrantDocs.xml.zip","edition":"2026-12-30","sha256":"c66bb79993585916de0422513fff35649a7f6e7b1b8c804bb0114245effbc047"}],"count":17822,"rows":[
 ["AFGHANISTAN","1953-10-06","1953-10-06","718","Afghanistan","Schaler, Butler & Associates",""],
 ["AFGHANISTAN","1960-03-15","1960-03-15","1080","Afghanistan Embassy","Convention Consultants - Helen Spiess Morgan",""],
 ["AFGHANISTAN","1961-03-01","1963-12-31","1430","Government of Afghanistan, Post Office","Fatoullah & Lazar, Inc.",""],

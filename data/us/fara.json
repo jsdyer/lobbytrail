@@ -1,4 +1,4 @@
-{"files":[{"source":"https://efile.fara.gov/bulk/zip/FARA_All_ForeignPrincipals.xml.zip","edition":"2026-12-30","sha256":"1a92e63d14f54ec9e0e3c3c538c00e94e55af6345f1a342f612022766e32ecaf"},{"source":"https://efile.fara.gov/bulk/zip/FARA_All_RegistrantDocs.xml.zip","edition":"2026-12-30","sha256":"c66bb79993585916de0422513fff35649a7f6e7b1b8c804bb0114245effbc047"}],"count":17822,"rows":[
+{"files":[{"source":"https://efile.fara.gov/bulk/zip/FARA_All_ForeignPrincipals.xml.zip","edition":"2026-12-31","sha256":"f82fd1a2f123ef76a4e64c06e6b267339d5bac01eee8b5c09427c325f17d8357"},{"source":"https://efile.fara.gov/bulk/zip/FARA_All_RegistrantDocs.xml.zip","edition":"2026-12-31","sha256":"ba6c0f22e484e17a1d5a91697dd12ddc44dad3b7c96e08a99a865135a598f388"}],"count":17822,"rows":[
 ["AFGHANISTAN","1953-10-06","1953-10-06","718","Afghanistan","Schaler, Butler & Associates",""],
 ["AFGHANISTAN","1960-03-15","1960-03-15","1080","Afghanistan Embassy","Convention Consultants - Helen Spiess Morgan",""],
 ["AFGHANISTAN","1961-03-01","1963-12-31","1430","Government of Afghanistan, Post Office","Fatoullah & Lazar, Inc.",""],
@@ -2541,7 +2541,7 @@
 ["CANADA","2022-03-18","2024-03-08","7099","Canadian Energy Centre Ltd.","DDB Canada","7099-Exhibit-AB-20220318-1.pdf"],
 ["CANADA","2022-03-23","2025-03-31","7102","Province of Alberta, Canada","JDA Frontline Partners, LLC","7102-Exhibit-AB-20220323-1.pdf"],
 ["CANADA","2022-05-05","2022-07-31","7113","Canadian Energy Centre","Counterpoint Strategies LTD","7113-Exhibit-AB-20220505-1.pdf"],
-["CANADA","2022-06-24","","6328","Government of Alberta (Canada)","Capitol Counsel, LLC","6328-Exhibit-AB-20220624-16.pdf"],
+["CANADA","2022-06-24","2026-10-09","6328","Government of Alberta (Canada)","Capitol Counsel, LLC","6328-Exhibit-AB-20220624-16.pdf"],
 ["CANADA","2022-06-30","2025-07-31","6822","Nuclear Waste Management Organization","Proof Strategies Inc.","6822-Exhibit-AB-20220630-4.pdf"],
 ["CANADA","2022-10-14","","7186","Nuclear Waste Management Organization","Nuclear Waste Management Organization","7186-Exhibit-AB-20221014-1.pdf"],
 ["CANADA","2023-02-16","","6492","Alliance De L'Industrie Touristique Du Quebec","MMGY Global, LLC","6492-Exhibit-AB-20230216-35.pdf"],
@@ -3024,7 +3024,7 @@
 ["CHINA","2025-03-11","","7554","XH Smart Tech China Co. Ltd.","Rathmell Short LLP","7554-Exhibit-AB-20250311-1.pdf"],
 ["CHINA","2025-05-16","","7593","Futurewei Technologies, Inc.","Sitrick Group, LLC","7593-Exhibit-AB-20250516-1.pdf"],
 ["CHINA","2025-05-16","","7593","Huawei Technologies Co. Ltd","Sitrick Group, LLC","7593-Exhibit-AB-20250516-2.pdf"],
-["CHINA","2025-07-21","","7593","BOE Technology America, Inc.","Sitrick Group, LLC","7593-Exhibit-AB-20250721-3.pdf"],
+["CHINA","2025-07-21","2026-11-30","7593","BOE Technology America, Inc.","Sitrick Group, LLC","7593-Exhibit-AB-20250721-3.pdf"],
 ["CHINA","2025-08-20","","7626","Stilwell Museum of Chongqing","Dume, Manuel Jesus","7626-Exhibit-AB-20250820-1.pdf"],
 ["CHINA","2025-12-05","2026-06-01","6170","Yushu Technology Company, Ltd.","Mercury Public Affairs, LLC","6170-Exhibit-AB-20251205-148.pdf"],
 ["CHINA","2026-02-26","","6840","Huawei Technologies Co., Ltd.","Ruder Finn, Inc.","6840-Exhibit-AB-20260226-1.pdf"],
@@ -17576,7 +17576,7 @@
 ["VENEZUELA","2021-11-22","2023-08-21","7047","Council for the Administration and Protection of the Assets (\"CAPA\")","Willkie Farr & Gallagher LLP",""],
 ["VENEZUELA","2021-11-30","2024-10-20","7049","Ad Hoc Board of Petroleos de Venezuela, S.A. through PDV Holding, Inc.","Klein/Johnson Group LLC","7049-Exhibit-AB-20211130-1.pdf"],
 ["VENEZUELA","2022-05-11","2022-09-27","7116","Monomeros Colombo Venezolanos, S.A.","Global Strategic Initiative PLLC","7116-Exhibit-AB-20220511-1.pdf"],
-["VENEZUELA","2022-06-01","","6393","The Ad Hoc Board of Petroleos de Venezuela, S.A. (or, \"PDVSA Ad Hoc Board\")","White & Case LLP","6393-Exhibit-AB-20220601-9.pdf"],
+["VENEZUELA","2022-06-01","2026-09-22","6393","The Ad Hoc Board of Petroleos de Venezuela, S.A. (or, \"PDVSA Ad Hoc Board\")","White & Case LLP","6393-Exhibit-AB-20220601-9.pdf"],
 ["VENEZUELA","2022-08-12","2024-08-31","7157","Tribunal Supremo de Justicia de la Republica Bolivariana de Venezuela (TSJ) in exile","Bryan Cave Leighton Paisner LLP","7157-Exhibit-AB-20220812-2.pdf"],
 ["VENEZUELA","2023-06-02","2026-06-01","1750","Banco Central de Venezuela represented by the Ad-hoc Board","Arnold & Porter Kaye Scholer LLP","1750-Exhibit-AB-20230602-52.pdf"],
 ["VENEZUELA","2024-03-07","2024-09-30","7380","Emprendamos, Inc.","Blue Star Strategies, LLC","7380-Exhibit-AB-20240307-1.pdf"],

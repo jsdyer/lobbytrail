@@ -19,6 +19,7 @@ def check(url):
         page.goto(url, wait_until="domcontentloaded")
         if page.locator('a[href="source-receipt.json"]').count():
             expect(page.locator("#acquisition")).to_contain_text("UTC · export dated", timeout=30000)
+        expect(page.locator("#subject-note")).to_contain_text("October 2024")
         page.locator("#organizations button").first.click()
         bar = page.locator("#history button").last
         year = bar.get_attribute("data-code")
@@ -31,7 +32,17 @@ def check(url):
         with page.expect_download() as download:
             page.click("#export")
         with download.value.path().open(encoding="utf-8-sig") as f:
-            rows = list(csv.reader(f))[1:]
+            header, *rows = csv.reader(f)
+        assert header[-1] == "subject_status"
+        assert all(row[-1] == ("linked" if row[4] else "unavailable") for row in rows)
+        if all(not row[4] for row in rows):
+            expect(page.locator("#subject-scope")).to_contain_text("0 of")
+            expect(page.locator("#metrics strong").last).to_have_text("—")
+            expect(page.locator("#rows small").first).to_contain_text("unavailable")
+            page.select_option("#subject", index=1)
+            expect(page.locator("#subject-scope")).to_be_visible()
+            expect(page.locator("#rows tr")).to_have_count(0)
+            page.select_option("#subject", value="")
         assert rows and all(row[1].startswith(year) for row in rows)
         count = page.locator("#report-status").inner_text()
         page.reload(wait_until="domcontentloaded")

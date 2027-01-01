@@ -89,15 +89,23 @@ function tally(rows, col, names) {
 
 function metric(value, text) {
   const el = node('div', undefined, 'metric');
-  el.append(node('strong', fmt.format(value)), node('span', text));
+  el.append(node('strong', value === null ? '—' : fmt.format(value)), node('span', text));
   return el;
 }
 
 function drawReports() {
   if (!current || $('report-view').hidden) return;
   const institution = filterCode('institution'), subject = filterCode('subject'), year = $('year').value;
-  const byFacet = currentRows.filter(r => (institution === null || r[2].includes(institution)) && (subject === null || r[3].includes(subject)));
-  filtered = byFacet.filter(r => !year || r[0].startsWith(year));
+  const atInstitution = currentRows.filter(r => institution === null || r[2].includes(institution));
+  const inYear = r => !year || r[0].startsWith(year);
+  const byFacet = atInstitution.filter(r => subject === null || r[3].includes(subject));
+  filtered = byFacet.filter(inYear);
+  // Keep the coverage denominator independent of the subject filter. Otherwise
+  // selecting a subject would hide precisely the reports whose links are missing.
+  const scope = subject === null ? filtered : atInstitution.filter(inYear);
+  const linked = scope.filter(r => r[3].length).length;
+  $('subject-scope').hidden = linked === scope.length;
+  $('subject-scope').textContent = `Before filtering by subject, ${fmt.format(linked)} of ${fmt.format(scope.length)} reports have subject links here. Check the official reports for missing subjects.`;
   const years = new Map();
   for (const r of byFacet) {
     const y = r[0].slice(0, 4);
@@ -105,9 +113,10 @@ function drawReports() {
   }
   bars('history', [...years].sort((a, b) => a[0].localeCompare(b[0])), 'No reports for these filters.');
   bars('institutions', tally(filtered, 2, index.institutions), 'No named institutions for these reports.');
-  bars('subjects', tally(filtered, 3, index.subjects), 'No listed subjects for these reports.');
+  const topics = tally(filtered, 3, index.subjects);
+  bars('subjects', topics, filtered.length ? 'Subject data unavailable in this index.' : 'No reports for these filters.');
   $('report-status').textContent = fmt.format(filtered.length) + ' report' + (filtered.length === 1 ? '' : 's') + ' match.';
-  $('metrics').replaceChildren(metric(filtered.length,'Reports'), metric(new Set(filtered.flatMap(r => r[2])).size,'Institutions'), metric(new Set(filtered.flatMap(r => r[3])).size,'Subject areas'));
+  $('metrics').replaceChildren(metric(filtered.length,'Reports'), metric(new Set(filtered.flatMap(r => r[2])).size,'Institutions'), metric(topics.length ? new Set(filtered.flatMap(r => r[3])).size : null,'Linked subjects'));
   const labels = ['year','institution','subject'].filter(id => $(id).value).map(id => $(id).selectedOptions[0].textContent);
   $('active-filters').textContent = labels.join(' · ');
   $('clear-filters').hidden = !labels.length;
@@ -122,7 +131,7 @@ function drawReports() {
     const i = row[2].map(x => index.institutions[x]).join(' · ');
     const s = row[3].map(x => index.subjects[x]).join(' · ');
     data.append(node('div', i || 'Institution unavailable'));
-    if (s) data.append(node('small', s));
+    data.append(node('small', s || 'Subject unavailable in this index'));
     official.append(link);
     tr.append(node('td', row[0]), data, official);
     return tr;
@@ -172,8 +181,8 @@ function escapeCSV(value) {
 }
 
 function exportCSV() {
-  const header = ['organization', 'communication_date', 'report_id', 'institutions', 'subjects', 'source'];
-  const data = filtered.map(r => [current[1], r[0], r[1], r[2].map(i => index.institutions[i]).join('; '), r[3].map(i => index.subjects[i]).join('; '), source + r[1]]);
+  const header = ['organization', 'communication_date', 'report_id', 'institutions', 'subjects', 'source', 'subject_status'];
+  const data = filtered.map(r => [current[1], r[0], r[1], r[2].map(i => index.institutions[i]).join('; '), r[3].map(i => index.subjects[i]).join('; '), source + r[1], r[3].length ? 'linked' : 'unavailable']);
   const blob = new Blob([[header, ...data].map(row => row.map(escapeCSV).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8' });
   const url = URL.createObjectURL(blob);
   const a = node('a'); a.href = url; a.download = 'lobby-trail-' + current[0] + '.csv'; a.click();

@@ -345,6 +345,34 @@ def main():
         restore_seed()
 
 
+def subject_coverage(output, index):
+    """Measure linked subject terms in the published index, by communication date."""
+    totals, linked = Counter(), Counter()
+    for bucket in range(index["buckets"]):
+        shard = json.loads((output / "data" / f"{bucket}.json").read_text())
+        for records in shard.values():
+            for day, _, _, subjects in records:
+                totals[day[:7]] += 1
+                if subjects:
+                    linked[day[:7]] += 1
+    if sum(totals.values()) != index["reports"]:
+        raise ValueError("Federal subject coverage does not reconcile with the report count")
+    with (output / "subject-coverage.csv").open("w", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f)
+        writer.writerow(["communication_month", "reports", "subjects_linked",
+                         "subjects_unavailable", "source_export_date"])
+        for month, count in sorted(totals.items()):
+            writer.writerow([month, count, linked[month], count - linked[month], index["sourceDate"]])
+    # The registry changed how filers link topics in October 2024. Recompute
+    # what we can match every build, including when newer imports fill gaps.
+    recent = [m for m in totals if m >= "2024-10"]
+    if not recent:
+        return "This edition covers communications before October 2024."
+    n = sum(linked[m] for m in recent)
+    total = sum(totals[m] for m in recent)
+    return f"For communications since October 2024, this index links subjects to {n:,} of {total:,} reports."
+
+
 def render_federal_landing(output):
     index = json.loads((output / "index.json").read_text())
     scope = (f'{index["reports"]:,} reports · {index["from"]} to {index["to"]} · '
@@ -364,6 +392,7 @@ def render_federal_landing(output):
         receipt_link = '<p><a href="source-receipt.json">Verify the federal export download</a></p>'
     page = output / "index.html"
     markup = page.read_text().replace("{{FEDERAL_SCOPE}}", escape(scope)).replace("{{FEDERAL_EXAMPLE}}", example)
+    markup = markup.replace("{{FEDERAL_SUBJECTS}}", escape(subject_coverage(output, index)))
     page.write_text(markup.replace("{{FEDERAL_RECEIPT}}", receipt_link))
 
 
